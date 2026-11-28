@@ -16,7 +16,7 @@
   <a href="https://github.com/corvo001#js-contribution-activity-description"><img
       src="./assets/github-stats.svg"
       height="165"
-      alt="GitHub stats with annual contributions and weekly average"
+      alt="GitHub contributions over the last 7, 30, and 90 days and year, with active days"
     /></a>
   <img
     src="./assets/top-languages.svg"
@@ -26,5 +26,5 @@
 </p>
 
 <p align="center">
-  <sub>Contribution totals and the weekly average include anonymized private activity. Other stats cover public activity.</sub>
+  <sub>Contribution counts come from the GitHub calendar, including anonymized private activity. Language shares cover public repositories.</sub>
 </p>

@@ -24,32 +24,16 @@ jobs:
       - name: Prepare temporary directory
         run: mkdir -p .stats-tmp
 
-      - name: Generate GitHub stats
-        id: stats_first_attempt
-        continue-on-error: true
-        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
-        with:
-          card: stats
-          options: "username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=00000000&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9"
-          path: .stats-tmp/github-stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: "2.1.5"
-          fail_on_error: true
-
-      - name: Wait before retrying GitHub stats
-        if: steps.stats_first_attempt.outcome == 'failure'
-        run: sleep 30
-
-      - name: Retry GitHub stats
-        if: steps.stats_first_attempt.outcome == 'failure'
-        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
-        with:
-          card: stats
-          options: "username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=00000000&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9"
-          path: .stats-tmp/github-stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: "2.1.5"
-          fail_on_error: true
+      - name: Render activity from the public GitHub calendar
+        env:
+          PROFILE: ${{ github.repository_owner }}
+        run: |
+          curl --disable --fail --silent --show-error --location --max-time 20 --retry 2 \
+            --header 'Accept-Language: en-US,en;q=0.9' \
+            "https://github.com/users/$PROFILE/contributions" \
+            --output .stats-tmp/contributions.html
+          python3 .github/scripts/render-activity.py assets/github-stats.svg \
+            < .stats-tmp/contributions.html
 
       - name: Generate top languages
         id: languages_first_attempt
@@ -69,6 +53,7 @@ jobs:
 
       - name: Retry top languages
         if: steps.languages_first_attempt.outcome == 'failure'
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
         with:
           card: top-langs
@@ -78,45 +63,19 @@ jobs:
           core_version: "2.1.5"
           fail_on_error: true
 
-      - name: Add the total from GitHub's public contribution calendar
-        env:
-          PROFILE: ${{ github.repository_owner }}
+      - name: Keep the latest valid public languages card
         run: |
-          curl --disable --fail --silent --show-error --location --max-time 20 --retry 2 \
-            --header 'Accept-Language: en-US,en;q=0.9' \
-            "https://github.com/users/$PROFILE/contributions" \
-            --output .stats-tmp/contributions.html
-          python3 .github/scripts/add-contribution-total.py .stats-tmp/github-stats.svg \
-            < .stats-tmp/contributions.html
-
-      - name: Validate and publish cards
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          for card in .stats-tmp/github-stats.svg .stats-tmp/top-languages.svg; do
-            test -s "$card"
-            grep -q '<svg' "$card"
-            grep -q '</svg>' "$card"
-
-            if grep -qi 'Something went wrong' "$card"; then
-              echo "Refusing to publish an error card: $card"
-              exit 1
-            fi
-          done
-
-          mv .stats-tmp/github-stats.svg assets/github-stats.svg
-          mv .stats-tmp/top-languages.svg assets/top-languages.svg
-
-          # Keeps regular repository activity to reduce the risk that GitHub
-          # disables the scheduled workflow after 60 inactive days.
-          date -u +'%G-W%V' > assets/.stats-heartbeat
+          card=.stats-tmp/top-languages.svg
+          if test -s "$card" && grep -q '<svg' "$card" && grep -q '</svg>' "$card" \
+            && ! grep -qi 'Something went wrong' "$card"; then
+            mv "$card" assets/top-languages.svg
+          fi
 
       - name: Commit updated cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/github-stats.svg assets/top-languages.svg assets/.stats-heartbeat
+          git add -- assets/github-stats.svg assets/top-languages.svg
 
           if git diff --cached --quiet; then
             echo "Cards are already up to date."
