@@ -26,12 +26,12 @@ for attempt in 1 2 3; do
   (
     cd -- "$checkout" || exit 1
     test -d assets && test ! -L assets && test ! -L assets/versions && test ! -L README.md || exit 1
-    for path in assets/github-account.svg assets/top-languages.svg; do
+    for path in assets/corvo-profile.svg assets/corvo-profile-mobile.svg; do
       test -f "$path" && test ! -L "$path" || exit 1
       cp -- "$scratch/cards/${path##*/}" "$path" || exit 1
     done
-    python3 "$scripts/version_cards.py" assets/github-account.svg assets/top-languages.svg || exit 1
-    git add -A -- README.md assets/github-account.svg assets/top-languages.svg assets/versions || exit 1
+    python3 "$scripts/version_cards.py" assets/corvo-profile.svg assets/corvo-profile-mobile.svg || exit 1
+    git add -A -- README.md assets/corvo-profile.svg assets/corvo-profile-mobile.svg assets/versions || exit 1
 
     if git diff --cached --quiet; then
       exit 0

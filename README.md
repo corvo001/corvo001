@@ -1,25 +1,8 @@
-<p align="center">
-  <img
-    src="./assets/corvo-eye-banner.svg"
-    width="1000"
-    alt="Daniel Cuervo — Desarrollador de software · CORVO"
-  />
-</p>
+<a name="stats"></a>
 
 <p align="center">
-  <img
-    src="./assets/versions/github-account-e408b2c9fb21.svg"
-    height="165"
-    alt="Total stars earned and verified GitHub-indexed commits over the last 365 days and in the current calendar month"
-  />
-  <img
-    src="./assets/versions/top-languages-a98c8714b295.svg"
-    height="165"
-    alt="Activity Languages, share of detected code bytes across owned public and private repositories"
-  />
-
-<p align="center">
-  Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a>
-</p>
-  
+  <a href="https://corvo01.com/"><picture>
+    <source media="(max-width: 767px)" srcset="./assets/versions/corvo-profile-mobile-2d420d3c639d.svg"/>
+    <img src="./assets/versions/corvo-profile-019d05df47df.svg" alt="Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,307 indexed commits in the last 365 days. 426 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Updated 28 Nov 2026. Designed &amp; Developed by CORVO." width="900"/>
+  </picture></a>
 </p>

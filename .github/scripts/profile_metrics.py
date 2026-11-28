@@ -1,0 +1,107 @@
+"""Render the aggregate metrics shown in the unified profile SVG."""
+
+import re
+from datetime import date
+from html import escape
+
+
+COMMIT_WINDOW_DAYS = 365
+OTHER_COLOR = "#6e7681"
+
+
+def render_stats(x: int, y: int, width: int, commits: int, monthly_commits: int,
+                 stars: int, snapshot: date) -> str:
+    center = width - 42
+    rows = []
+    for index, (label, value) in enumerate((
+        ("Total Stars Earned", f"{stars:,}"),
+        (f"Commits (last {COMMIT_WINDOW_DAYS} days)", f"{commits:,}"),
+        ("Repositories", "Public + private"),
+        ("Snapshot", f"{snapshot:%d %b %Y}"),
+    )):
+        baseline = 54 + index * 26
+        rows.append(
+            f'  <g class="row" style="animation-delay:{460 + 80 * index}ms">\n'
+            f'    <text class="metric-label" x="0" y="{baseline}">{label}</text>\n'
+            f'    <text class="metric-value" x="{width - 104}" y="{baseline}" '
+            f'text-anchor="end">{value}</text>\n'
+            '  </g>'
+        )
+    rows_markup = "\n".join(rows)
+    return f'''<g transform="translate({x} {y})">
+  <text class="section-title" x="0" y="20">GitHub Stats</text>
+{rows_markup}
+  <circle class="month-track" cx="{center}" cy="91" r="39" aria-hidden="true"/>
+  <circle class="month-arc" cx="{center}" cy="91" r="39" pathLength="100"
+          stroke-dasharray="18 100" transform="rotate(-90 {center} 91)" aria-hidden="true"/>
+  <g class="row" style="animation-delay:650ms" text-anchor="middle">
+    <text class="month-value" x="{center}" y="93">{monthly_commits:,}</text>
+    <text class="month-label" x="{center}" y="112">{snapshot:%b}</text>
+  </g>
+</g>'''
+
+
+def render_languages(x: int, y: int, width: int, languages) -> tuple[str, str]:
+    ranked = sorted(
+        (entry for entry in languages if entry["bytes"] > 0),
+        key=lambda entry: (-entry["bytes"], entry["name"].casefold(), entry["name"]),
+    )
+    rows = ranked[:5]
+    other_bytes = sum(entry["bytes"] for entry in ranked[5:])
+    if other_bytes:
+        rows.append({"name": "Other", "color": OTHER_COLOR, "bytes": other_bytes})
+
+    total = sum(entry["bytes"] for entry in rows)
+    offset = 0
+    segments = []
+    legend = []
+    shares = []
+    column_width = (width - 16) / 2
+    name_limit = int((column_width - 70) / 8)
+    for index, entry in enumerate(rows):
+        size = entry["bytes"]
+        name = entry["name"]
+        label = name if len(name) <= name_limit else f"{name[:name_limit - 1]}…"
+        color = entry.get("color") or OTHER_COLOR
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", color):
+            color = OTHER_COLOR
+        share = f"{size * 100 / total:.2f}%"
+        if share == "0.00%":
+            share = "<0.01%"
+        shares.append(f"{name} {share}")
+
+        left = width * offset / total
+        offset += size
+        right = width * offset / total
+        segments.append(f'    <path d="M{left:.3f} 42H{right:.3f}V52H{left:.3f}Z" fill="{color}"/>')
+
+        column = (index % 2) * (column_width + 16)
+        baseline = 80 + (index // 2) * 26
+        legend.append(
+            f'  <g class="row" style="animation-delay:{600 + 70 * index}ms">\n'
+            f'    <circle cx="{column + 4:g}" cy="{baseline - 5}" r="4" fill="{color}"/>\n'
+            f'    <text class="language-label" x="{column + 15:g}" y="{baseline}">{escape(label)}</text>\n'
+            f'    <text class="language-value" x="{column + column_width:g}" y="{baseline}" '
+            f'text-anchor="end">{escape(share)}</text>\n'
+            '  </g>'
+        )
+
+    summary = "Share of detected code bytes in owned public and private repositories, excluding forks."
+    if not rows:
+        return (f'''<g transform="translate({x} {y})">
+  <text class="section-title" x="0" y="20">Activity Languages</text>
+  <text class="meta" x="0" y="52">No language data</text>
+</g>''', f"{summary} No language data.")
+
+    segments_markup = "\n".join(segments)
+    legend_markup = "\n".join(legend)
+    return (f'''<g transform="translate({x} {y})">
+  <text class="section-title" x="0" y="20">Activity Languages</text>
+  <defs><clipPath id="profile-language-bar"><rect x="0" y="42" width="{width}" height="10" rx="5"/></clipPath></defs>
+  <g clip-path="url(#profile-language-bar)">
+    <g class="language-bar">
+{segments_markup}
+    </g>
+  </g>
+{legend_markup}
+</g>''', f"{summary} {', '.join(shares)}.")

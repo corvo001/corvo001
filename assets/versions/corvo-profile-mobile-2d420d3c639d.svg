@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="685" viewBox="0 0 460 685" role="img" aria-labelledby="profile-title profile-description">
+  <title id="profile-title">Daniel Cuervo · CORVO</title>
+  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,307 indexed commits in the last 365 days. 426 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Updated 28 Nov 2026. Designed &amp; Developed by CORVO.</desc>
+  <defs>
+    <linearGradient id="surface" x2="0%" y2="100%">
+      <stop class="surface-top"/><stop class="surface-base" offset="1"/>
+    </linearGradient>
+    <radialGradient id="atmosphere">
+      <stop class="signal-stop" stop-opacity=".13"/>
+      <stop class="signal-stop" offset=".62" stop-opacity=".045"/>
+      <stop class="signal-stop" offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sweep-fill">
+      <stop class="signal-stop" stop-opacity=".14"/>
+      <stop class="signal-stop" offset=".45" stop-opacity=".05"/>
+      <stop class="signal-stop" offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rules">
+      <stop class="edge-stop" stop-opacity=".35"/>
+      <stop class="edge-stop" offset=".3"/>
+      <stop class="edge-stop" offset=".7"/>
+      <stop class="edge-stop" offset="1" stop-opacity=".35"/>
+    </linearGradient>
+    <pattern id="texture" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path class="grid" d="M0 0H24M0 0V24" fill="none" stroke-width=".7"/>
+    </pattern>
+    <clipPath id="panel-shape"><rect x="1" y="1" width="458" height="683" rx="25"/></clipPath>
+  </defs>
+  <style>
+    svg {
+      --ink: #eaf2ed; --muted: #a7b7b1; --signal: #a8d5c3; --edge: #344740;
+      --top: #151d1d; --base: #0e1316; --grid: #26352f; --bar: #263a33;
+      font: 16px 'Segoe UI', system-ui, sans-serif;
+    }
+    .surface-top { stop-color: var(--top); }
+    .surface-base { stop-color: var(--base); }
+    .signal-stop { stop-color: var(--signal); }
+    .edge-stop { stop-color: var(--edge); }
+    .frame { stroke: var(--edge); stroke-width: 1; }
+    .grid { stroke: var(--grid); opacity: .38; }
+    .prompt, .profile-cursor { fill: var(--signal); }
+    .prompt, .skills, .metric-value, .language-value, .meta, .month-label {
+      font-family: ui-monospace, Consolas, 'Liberation Mono', monospace;
+    }
+    .prompt { font-size: 15px; letter-spacing: 2.8px; font-weight: 600; }
+    .headline { fill: var(--ink); font-size: 37px; font-weight: 630; letter-spacing: -1.3px; animation: signal-glitch 13s step-end infinite; }
+    .skills { fill: var(--muted); font-size: 15px; letter-spacing: 1.15px; }
+    .section-title { fill: var(--signal); font-size: 19px; font-weight: 620; letter-spacing: -.15px; }
+    .metric-label, .language-label { fill: var(--ink); font-size: 15px; }
+    .metric-value, .language-value { fill: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .meta { fill: var(--muted); font-size: 13px; }
+    .month-track, .month-arc { fill: none; stroke-width: 3; }
+    .month-track { stroke: var(--bar); }
+    .month-arc { stroke: var(--signal); stroke-linecap: round; animation: arc-in 950ms 170ms ease-out both; }
+    .month-value { fill: var(--ink); font-size: 26px; font-weight: 670; font-variant-numeric: tabular-nums; }
+    .month-label { fill: var(--muted); font-size: 12px; }
+    .language-bar { transform-box: fill-box; transform-origin: left center; animation: bar-in 650ms 230ms ease-out both; }
+    .language-track { fill: var(--bar); }
+    .row { animation: appear 390ms ease-out both; }
+    .identity { animation: settle 760ms 80ms ease-out both; }
+    .eye-line { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .eye-line > * { animation: eye-in 920ms cubic-bezier(.2,.7,.2,1) both; }
+    .eye-pupil { fill: var(--signal); animation: pupil-in 380ms 620ms ease-out both; }
+    .signature { fill: var(--muted); font-size: 13px; letter-spacing: .22px; }
+    .sweep { animation: sweep 13s ease-in-out infinite; }
+    .profile-cursor { animation: cursor-in 6s ease-in-out infinite; }
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes settle { from { opacity: 0; transform: translateY(5px); } }
+    @keyframes eye-in { from { opacity: 0; stroke-dasharray: 0 100; } to { opacity: 1; stroke-dasharray: 100 0; } }
+    @keyframes pupil-in { from { opacity: 0; } }
+    @keyframes bar-in { from { transform: scaleX(0); } }
+    @keyframes arc-in { from { stroke-dasharray: 0 100; } }
+    @keyframes cursor-in { 0%, 100% { opacity: .35; } 50% { opacity: .85; } }
+    @keyframes signal-glitch {
+      0%, 29%, 32%, 100% { transform: translateX(0); filter: none; }
+      30% { transform: translateX(1.4px); filter: drop-shadow(-2px 0 var(--signal)); }
+      31% { transform: translateX(-1px); filter: drop-shadow(1px 0 var(--signal)); }
+    }
+    @keyframes sweep {
+      0%, 12% { opacity: 0; transform: translateX(0); }
+      23% { opacity: 1; }
+      48% { opacity: .72; }
+      61%, 100% { opacity: 0; transform: translateX(870px); }
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --ink: #17251e; --muted: #485d51; --signal: #1b634c; --edge: #b8c9bf;
+        --top: #f0f7f2; --base: #f9fbf9; --grid: #d9e6dd; --bar: #d7e7dd;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .row, .identity, .headline, .eye-line > *, .eye-pupil, .profile-cursor, .month-arc, .language-bar { animation: none; }
+      .sweep { display: none; }
+    }
+  </style>
+  <g aria-hidden="true">
+    <rect class="frame" x="1" y="1" width="458" height="683" rx="25" fill="url(#surface)"/>
+    <g clip-path="url(#panel-shape)">
+      <rect x="1" y="1" width="458" height="683" fill="url(#texture)"/>
+      <ellipse cx="174.8" cy="91" rx="262.2" ry="224" fill="url(#atmosphere)"/>
+      <g class="sweep">
+        <ellipse cx="-180" cy="342.5" rx="150" ry="527.45" fill="url(#sweep-fill)" transform="rotate(23 -180 342.5)"/>
+      </g>
+    </g>
+    <path d="M41 265H419 M41 451H419 M41 630H419" fill="none" stroke="url(#rules)" stroke-width="1"/>
+  </g>
+  <svg x="198" y="30" width="64" height="124" viewBox="101 17 98 190" aria-hidden="true">
+  <g class="eye-line" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="100" d="M104 94.7 C115 79.5 132 69.5 150 69.5 C168 69.5 185 79.5 196 94.7 C185 109.2 169 119.5 150 119.5 C131 119.5 115 109.2 104 94.7 Z"/>
+    <circle pathLength="100" cx="150" cy="94.7" r="13.1"/>
+    <path pathLength="100" d="M150 20 L150 57.7"/>
+    <path pathLength="100" d="M127.7 34.7 L135.7 58.3"/>
+    <path pathLength="100" d="M172.3 34.7 L164.3 58.5"/>
+    <path pathLength="100" d="M111.9 49.3 L121.1 64.4"/>
+    <path pathLength="100" d="M188.9 48.9 L179.1 64.4"/>
+    <path pathLength="100" d="M123.8 112.3 L123.4 132.8"/>
+    <path pathLength="100" d="M150 119.5 L150 145.9"/>
+    <path pathLength="100" d="M175.8 112.7 L176.2 132.8"/>
+    <path pathLength="100" d="M123.4 132.8 C112 141 112 157 123.4 171.3 C134.8 157 134.8 141 123.4 132.8 Z"/>
+    <path pathLength="100" d="M123.4 132.8 L123.4 171.3 M123.4 140 L115 147.7 M123.4 140 L131.4 147.1 M123.4 147.5 L116 156.7 M123.4 147.5 L130.8 157.1"/>
+    <path pathLength="100" d="M150 145.9 C136.5 160 137 181 150 204 C163 181 163.5 160 150 145.9 Z"/>
+    <path pathLength="100" d="M150 145.9 L150 204 M150 158.6 L140.8 173.9 M150 158.6 L159 174.1 M150 172.9 L142.4 183.7 M150 172.9 L157.4 183.9"/>
+    <path pathLength="100" d="M176.2 132.8 C164.8 141 164.8 157 176.2 171.3 C187.6 157 187.6 141 176.2 132.8 Z"/>
+    <path pathLength="100" d="M176.2 132.8 L176.2 171.3 M176.2 140 L168.6 147.1 M176.2 140 L184.6 147.7 M176.2 147.5 L168.8 157.1 M176.2 147.5 L183.6 156.7"/>
+  </g>
+  <circle class="eye-pupil" cx="150" cy="94.7" r="3.4" fill="currentColor"/>
+</svg>
+  <g class="identity" text-anchor="middle">
+    <text class="prompt" x="230" y="172">&gt; CORVO</text>
+    <text class="headline" x="230" y="211">Software Developer</text>
+    <text class="skills" x="230" y="239">C++ · Python · Rust</text>
+  </g>
+  <g transform="translate(41 290)">
+  <text class="section-title" x="0" y="20">GitHub Stats</text>
+  <g class="row" style="animation-delay:460ms">
+    <text class="metric-label" x="0" y="54">Total Stars Earned</text>
+    <text class="metric-value" x="274" y="54" text-anchor="end">0</text>
+  </g>
+  <g class="row" style="animation-delay:540ms">
+    <text class="metric-label" x="0" y="80">Commits (last 365 days)</text>
+    <text class="metric-value" x="274" y="80" text-anchor="end">1,307</text>
+  </g>
+  <g class="row" style="animation-delay:620ms">
+    <text class="metric-label" x="0" y="106">Repositories</text>
+    <text class="metric-value" x="274" y="106" text-anchor="end">Public + private</text>
+  </g>
+  <g class="row" style="animation-delay:700ms">
+    <text class="metric-label" x="0" y="132">Snapshot</text>
+    <text class="metric-value" x="274" y="132" text-anchor="end">28 Nov 2026</text>
+  </g>
+  <circle class="month-track" cx="336" cy="91" r="39" aria-hidden="true"/>
+  <circle class="month-arc" cx="336" cy="91" r="39" pathLength="100"
+          stroke-dasharray="18 100" transform="rotate(-90 336 91)" aria-hidden="true"/>
+  <g class="row" style="animation-delay:650ms" text-anchor="middle">
+    <text class="month-value" x="336" y="93">426</text>
+    <text class="month-label" x="336" y="112">Nov</text>
+  </g>
+</g>
+  <g transform="translate(41 469)">
+  <text class="section-title" x="0" y="20">Activity Languages</text>
+  <defs><clipPath id="profile-language-bar"><rect x="0" y="42" width="378" height="10" rx="5"/></clipPath></defs>
+  <g clip-path="url(#profile-language-bar)">
+    <g class="language-bar">
+    <path d="M0.000 42H134.086V52H0.000Z" fill="#3572A5"/>
+    <path d="M134.086 42H237.877V52H134.086Z" fill="#f1e05a"/>
+    <path d="M237.877 42H269.717V52H237.877Z" fill="#427819"/>
+    <path d="M269.717 42H291.581V52H269.717Z" fill="#ff5a03"/>
+    <path d="M291.581 42H312.736V52H291.581Z" fill="#44a51c"/>
+    <path d="M312.736 42H378.000V52H312.736Z" fill="#6e7681"/>
+    </g>
+  </g>
+  <g class="row" style="animation-delay:600ms">
+    <circle cx="4" cy="75" r="4" fill="#3572A5"/>
+    <text class="language-label" x="15" y="80">Python</text>
+    <text class="language-value" x="181" y="80" text-anchor="end">35.47%</text>
+  </g>
+  <g class="row" style="animation-delay:670ms">
+    <circle cx="201" cy="75" r="4" fill="#f1e05a"/>
+    <text class="language-label" x="212" y="80">JavaScript</text>
+    <text class="language-value" x="378" y="80" text-anchor="end">27.46%</text>
+  </g>
+  <g class="row" style="animation-delay:740ms">
+    <circle cx="4" cy="101" r="4" fill="#427819"/>
+    <text class="language-label" x="15" y="106">Makefile</text>
+    <text class="language-value" x="181" y="106" text-anchor="end">8.42%</text>
+  </g>
+  <g class="row" style="animation-delay:810ms">
+    <circle cx="201" cy="101" r="4" fill="#ff5a03"/>
+    <text class="language-label" x="212" y="106">Astro</text>
+    <text class="language-value" x="378" y="106" text-anchor="end">5.78%</text>
+  </g>
+  <g class="row" style="animation-delay:880ms">
+    <circle cx="4" cy="127" r="4" fill="#44a51c"/>
+    <text class="language-label" x="15" y="132">QML</text>
+    <text class="language-value" x="181" y="132" text-anchor="end">5.60%</text>
+  </g>
+  <g class="row" style="animation-delay:950ms">
+    <circle cx="201" cy="127" r="4" fill="#6e7681"/>
+    <text class="language-label" x="212" y="132">Other</text>
+    <text class="language-value" x="378" y="132" text-anchor="end">17.27%</text>
+  </g>
+</g>
+  <text class="signature" x="230.0" y="657" text-anchor="middle">Designed &amp; Developed by CORVO</text>
+</svg>

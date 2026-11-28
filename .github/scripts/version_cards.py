@@ -1,11 +1,12 @@
-"""Update README card URLs from the repository root.
+"""Update README profile image URLs from the repository root.
 
-Usage: python3 .github/scripts/version_cards.py assets/github-account.svg assets/top-languages.svg
+Usage: python3 .github/scripts/version_cards.py assets/corvo-profile.svg assets/corvo-profile-mobile.svg
 """
 
 import argparse
 import hashlib
 import re
+from html import escape
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -23,14 +24,18 @@ def version_cards(assets: list[Path]) -> None:
             raise ValueError(f"Expected an SVG directly under assets/: {asset}")
 
         data = asset.read_bytes()
-        if ElementTree.fromstring(data).tag != "{http://www.w3.org/2000/svg}svg":
+        svg = ElementTree.fromstring(data)
+        if svg.tag != "{http://www.w3.org/2000/svg}svg":
             raise ValueError(f"Expected SVG data: {asset}")
         digest = hashlib.sha256(data).hexdigest()[:12]
         published = versions / f"{asset.stem}-{digest}.svg"
 
         initial = re.escape(f"./{asset.as_posix()}")
         versioned = re.escape(f"./{versions.as_posix()}/{asset.stem}-") + r"[0-9a-f]{12}\.svg"
-        pattern = rf"<img\b[^>]*?\ssrc\s*=\s*(?P<quote>[\"'])(?P<path>{initial}|{versioned})(?P=quote)"
+        pattern = (
+            rf"(?:<img\b[^>]*?\ssrc|<source\b[^>]*?\ssrcset)\s*=\s*"
+            rf"(?P<quote>[\"'])(?P<path>{initial}|{versioned})(?P=quote)[^>]*>"
+        )
         matches = list(re.finditer(pattern, updated_readme))
         if len(matches) != 1:
             raise ValueError(f"Expected exactly one README image for {asset}")
@@ -40,7 +45,12 @@ def version_cards(assets: list[Path]) -> None:
         if previous.parent == versions and previous != published:
             retired.add(previous)
         start, end = match.span("path")
-        updated_readme = updated_readme[:start] + f"./{published.as_posix()}" + updated_readme[end:]
+        tag = updated_readme[match.start():start] + f"./{published.as_posix()}" + updated_readme[end:match.end()]
+        description = svg.findtext("{http://www.w3.org/2000/svg}desc")
+        if tag.startswith("<img") and description:
+            alt = escape(description, quote=True)
+            tag = re.sub(r"\salt=([\"']).*?\1", lambda _: f' alt="{alt}"', tag, count=1)
+        updated_readme = updated_readme[:match.start()] + tag + updated_readme[match.end():]
 
         if not published.exists():
             copies[published] = data
