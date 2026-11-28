@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
+  <title id="title">Daniel Cuervo's GitHub Stats</title>
+  <desc id="description">1,301 GitHub-indexed commits in the last 365 days, on default branches of accessible public and private repositories. Average: 3.56 commits per day. Authenticated snapshot from 2026-11-28.</desc>
+  <style>
+    text { font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }
+    .header { fill: #58a6ff; font-size: 18px; font-weight: 600; }
+    .caption { fill: #a2acb9; font-size: 12px; }
+    .icon { fill: #58a6ff; }
+    .line-icon { fill: none; stroke: #58a6ff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+    .stat { font-weight: 600; }
+    .value, .average { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .average { font-size: 24px; }
+    .ring { fill: none; stroke: #58a6ff; stroke-width: 6; }
+    .ring-accent { stroke-opacity: .8; stroke-linecap: round; animation: draw 1s ease-out both; }
+    .reading { animation: appear 350ms 150ms ease-out both; }
+    @keyframes draw { from { stroke-dasharray: 0 100; } }
+    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-color-scheme: light) {
+      text { fill: #24292f; }
+      .header, .icon { fill: #0550ae; }
+      .caption { fill: #57606a; }
+      .ring, .line-icon { stroke: #0969da; }
+    }
+    @media (prefers-reduced-motion: reduce) { .reading, .ring-accent { animation: none; } }
+  </style>
+  <text class="header" x="25" y="35">Daniel Cuervo's GitHub Stats</text>
+  <g class="reading">
+    <svg class="icon" x="25" y="55" width="16" height="16" viewBox="0 0 16 16">
+      <path d="M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z"/>
+    </svg>
+    <text class="stat" x="50" y="67.5">Commits (last 365 days)</text>
+    <text class="value" x="270" y="67.5" text-anchor="end">1,301</text>
+    <g class="line-icon" aria-hidden="true">
+      <path d="M28 82h10v12H28a2 2 0 0 1-2-2V84a2 2 0 0 1 2-2Zm-2 9h12"/>
+      <path d="M29 111v7m0-5c0-2 7-1 7-4"/>
+      <circle cx="29" cy="109" r="1.7"/><circle cx="29" cy="120" r="1.7"/><circle cx="36" cy="107" r="1.7"/>
+      <rect x="26" y="133" width="13" height="11" rx="1.5"/>
+      <path d="M29 131v4m7-4v4m-10 2h13"/>
+    </g>
+    <text class="stat" x="50" y="92.5">Repositories</text>
+    <text class="stat" x="270" y="92.5" text-anchor="end">Public + private</text>
+    <text class="stat" x="50" y="117.5">Branches</text>
+    <text class="stat" x="270" y="117.5" text-anchor="end">Default</text>
+    <text class="stat" x="50" y="142.5">Snapshot</text>
+    <text class="stat" x="270" y="142.5" text-anchor="end">28 Nov 2026</text>
+  </g>
+  <circle class="ring" cx="380.5" cy="110.5" r="40" stroke-opacity=".2"/>
+  <circle class="ring ring-accent" cx="380.5" cy="110.5" r="40" pathLength="100"
+    stroke-dasharray="18 100" transform="rotate(-90 380.5 110.5)"/>
+  <g class="reading" text-anchor="middle">
+    <text class="average" x="380.5" y="111">3.56</text>
+    <text class="caption" x="380.5" y="127">commits/day</text>
+  </g>
+</svg>

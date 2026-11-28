@@ -31,18 +31,17 @@ def render_languages(languages, snapshot):
             share = "&lt;0.01%"
         shares.append(f"{name} {share}")
 
-        left = 25 + 417 * cumulative_bytes / total
+        left = 25 + 250 * cumulative_bytes / total
         cumulative_bytes += byte_count
-        right = 25 + 417 * cumulative_bytes / total
-        bar_segments.append(f'      <path d="M{left:.3f} 52H{right:.3f}V59H{left:.3f}Z" fill="{color}"/>')
+        right = 25 + 250 * cumulative_bytes / total
+        bar_segments.append(f'      <path d="M{left:.3f} 55H{right:.3f}V63H{left:.3f}Z" fill="{color}"/>')
 
-        x = 25 + (index % 2) * 214
-        y = 88 + (index // 2) * 24
+        x = 25 + (index % 2) * 125
+        y = 84 + (index // 2) * 20
         legend_items.append(
-            f'    <g class="legend-item" style="animation-delay:{150 + index * 65}ms">\n'
+            f'    <g class="legend-item" style="animation-delay:{400 + index * 75}ms">\n'
             f'      <circle cx="{x + 4}" cy="{y - 4}" r="4" fill="{color}"/>\n'
-            f'      <text x="{x + 14}" y="{y}">{name}</text>\n'
-            f'      <text class="value" x="{x + 196}" y="{y}" text-anchor="end">{share}</text>\n'
+            f'      <text x="{x + 14}" y="{y}">{name} {share}</text>\n'
             "    </g>"
         )
 
@@ -50,19 +49,17 @@ def render_languages(languages, snapshot):
     if shares:
         description += " " + ", ".join(shares) + "."
     else:
-        legend_items.append('    <text x="25" y="88">No language data</text>')
+        legend_items.append('    <text x="25" y="84">No language data</text>')
         description += " No language data."
 
     segments = "\n".join(bar_segments)
     legend = "\n".join(legend_items)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="300" height="140" viewBox="0 0 300 140" role="img" aria-labelledby="title description">
   <title id="title">Repository languages</title>
   <desc id="description">{description} Authenticated snapshot from {snapshot}.</desc>
   <style>
-    text {{ font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }}
+    text {{ font: 11px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }}
     .header {{ fill: #58a6ff; font-size: 18px; font-weight: 600; }}
-    .caption {{ fill: #a2acb9; font-size: 11px; }}
-    .value {{ font-variant-numeric: tabular-nums; }}
     .bar {{ transform-box: fill-box; transform-origin: left center; animation: reveal 650ms ease-out both; }}
     .legend-item {{ animation: fade 300ms ease-out both; }}
     @keyframes reveal {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
@@ -70,14 +67,13 @@ def render_languages(languages, snapshot):
     @media (prefers-color-scheme: light) {{
       text {{ fill: #24292f; }}
       .header {{ fill: #0550ae; }}
-      .caption {{ fill: #57606a; }}
     }}
     @media (prefers-reduced-motion: reduce) {{ .bar, .legend-item {{ animation: none; }} }}
   </style>
   <defs>
-    <clipPath id="language-bar"><rect x="25" y="52" width="417" height="7" rx="3.5"/></clipPath>
+    <clipPath id="language-bar"><rect x="25" y="55" width="250" height="8" rx="4"/></clipPath>
   </defs>
-  <text class="header" x="25" y="35">Repository Languages</text>
+  <text class="header" x="25" y="35">Repository languages</text>
   <g clip-path="url(#language-bar)">
     <g class="bar">
 {segments}
@@ -86,7 +82,5 @@ def render_languages(languages, snapshot):
   <g>
 {legend}
   </g>
-  <text class="caption" x="25" y="163">Code bytes in owned public and private repositories · forks excluded</text>
-  <text class="caption" x="25" y="180">Snapshot {snapshot:%d %b %Y}</text>
 </svg>
 '''

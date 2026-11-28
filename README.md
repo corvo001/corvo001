@@ -14,13 +14,13 @@
 
 <p align="center">
   <img
-    src="./assets/versions/github-account-a2dfa04ac6e2.svg"
-    width="390"
+    src="./assets/versions/github-account-099eb056cc15.svg"
+    height="165"
     alt="Verified GitHub-indexed commits over the last 365 days and average commits per day"
   />
   <img
-    src="./assets/versions/top-languages-946040a63da9.svg"
-    width="390"
+    src="./assets/versions/top-languages-5d615d42047a.svg"
+    height="165"
     alt="Share of detected bytes by language across owned public and private repositories"
   />
 </p>

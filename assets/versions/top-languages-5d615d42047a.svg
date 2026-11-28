@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="140" viewBox="0 0 300 140" role="img" aria-labelledby="title description">
+  <title id="title">Repository languages</title>
+  <desc id="description">Share of detected code bytes across owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Authenticated snapshot from 2026-11-28.</desc>
+  <style>
+    text { font: 11px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }
+    .header { fill: #58a6ff; font-size: 18px; font-weight: 600; }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: reveal 650ms ease-out both; }
+    .legend-item { animation: fade 300ms ease-out both; }
+    @keyframes reveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-color-scheme: light) {
+      text { fill: #24292f; }
+      .header { fill: #0550ae; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bar, .legend-item { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="language-bar"><rect x="25" y="55" width="250" height="8" rx="4"/></clipPath>
+  </defs>
+  <text class="header" x="25" y="35">Repository languages</text>
+  <g clip-path="url(#language-bar)">
+    <g class="bar">
+      <path d="M25.000 55H113.681V63H25.000Z" fill="#3572A5"/>
+      <path d="M113.681 55H182.326V63H113.681Z" fill="#f1e05a"/>
+      <path d="M182.326 55H203.384V63H182.326Z" fill="#427819"/>
+      <path d="M203.384 55H217.845V63H203.384Z" fill="#ff5a03"/>
+      <path d="M217.845 55H231.836V63H217.845Z" fill="#44a51c"/>
+      <path d="M231.836 55H275.000V63H231.836Z" fill="#6e7681"/>
+    </g>
+  </g>
+  <g>
+    <g class="legend-item" style="animation-delay:400ms">
+      <circle cx="29" cy="80" r="4" fill="#3572A5"/>
+      <text x="39" y="84">Python 35.47%</text>
+    </g>
+    <g class="legend-item" style="animation-delay:475ms">
+      <circle cx="154" cy="80" r="4" fill="#f1e05a"/>
+      <text x="164" y="84">JavaScript 27.46%</text>
+    </g>
+    <g class="legend-item" style="animation-delay:550ms">
+      <circle cx="29" cy="100" r="4" fill="#427819"/>
+      <text x="39" y="104">Makefile 8.42%</text>
+    </g>
+    <g class="legend-item" style="animation-delay:625ms">
+      <circle cx="154" cy="100" r="4" fill="#ff5a03"/>
+      <text x="164" y="104">Astro 5.78%</text>
+    </g>
+    <g class="legend-item" style="animation-delay:700ms">
+      <circle cx="29" cy="120" r="4" fill="#44a51c"/>
+      <text x="39" y="124">QML 5.60%</text>
+    </g>
+    <g class="legend-item" style="animation-delay:775ms">
+      <circle cx="154" cy="120" r="4" fill="#6e7681"/>
+      <text x="164" y="124">Other 17.27%</text>
+    </g>
+  </g>
+</svg>
