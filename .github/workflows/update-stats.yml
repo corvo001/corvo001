@@ -78,6 +78,17 @@ jobs:
           core_version: "2.1.5"
           fail_on_error: true
 
+      - name: Add the total from GitHub's public contribution calendar
+        env:
+          PROFILE: ${{ github.repository_owner }}
+        run: |
+          curl --disable --fail --silent --show-error --location --max-time 20 --retry 2 \
+            --header 'Accept-Language: en-US,en;q=0.9' \
+            "https://github.com/users/$PROFILE/contributions" \
+            --output .stats-tmp/contributions.html
+          python3 .github/scripts/add-contribution-total.py .stats-tmp/github-stats.svg \
+            < .stats-tmp/contributions.html
+
       - name: Validate and publish cards
         shell: bash
         run: |

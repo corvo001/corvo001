@@ -10,16 +10,23 @@
   Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a>
 </p>
 
-## GitHub activity
-
-[View contribution calendar](https://github.com/corvo001#js-contribution-activity-description) · Public and anonymized private contributions.
-
-### Languages in public repositories
+## Stats
 
 <p align="center">
+  <a href="https://github.com/corvo001#js-contribution-activity-description">
+    <img
+      src="./assets/github-stats.svg"
+      height="165"
+      alt="Animated GitHub stats and contribution total for the last year"
+    />
+  </a>
   <img
     src="./assets/top-languages.svg"
     height="165"
     alt="Most used languages in public repositories"
   />
+</p>
+
+<p align="center">
+  <sub>Contributions include anonymized private activity. Other stats and the rank cover public activity.</sub>
 </p>
