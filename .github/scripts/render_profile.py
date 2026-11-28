@@ -85,7 +85,7 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
       fill: var(--signal);
       animation: pupil-in 380ms 620ms ease-out both, look-around 3.7s 1s ease-in-out;
     }}
-    .profile-cursor {{ opacity: .82; animation: cursor-pulse 1.2s 850ms ease-in-out 3; }}
+    .profile-cursor {{ animation: cursor-in 6s ease-in-out infinite; }}
     .rule-highlight {{
       fill: none;
       stroke: var(--signal);
@@ -105,10 +105,7 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     }}
     @keyframes bar-in {{ from {{ transform: scaleX(0); }} }}
     @keyframes arc-in {{ from {{ stroke-dasharray: 0 100; }} }}
-    @keyframes cursor-pulse {{
-      0%, 34%, 100% {{ opacity: .82; }}
-      62%, 76% {{ opacity: .15; }}
-    }}
+    @keyframes cursor-in {{ 0%, 100% {{ opacity: .35; }} 50% {{ opacity: .85; }} }}
     @keyframes signal-glitch {{
       0%, 29%, 32%, 100% {{ transform: translateX(0); filter: none; }}
       30% {{ transform: translateX(.9px); filter: drop-shadow(-1px 0 var(--signal)); }}
