@@ -115,7 +115,7 @@ def render_account(commits, monthly_commits, stars, snapshot):
     stroke-dasharray="18 100" transform="rotate(-90 380.5 110.5)"/>
   <g class="reading" text-anchor="middle">
     <text class="monthly" x="380.5" y="111">{monthly_commits:,}</text>
-    <text class="caption" x="380.5" y="127">{snapshot:%b} commits</text>
+    <text class="caption" x="380.5" y="127">{snapshot:%b}</text>
   </g>
 </svg>
 '''

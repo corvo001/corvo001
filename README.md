@@ -14,7 +14,7 @@
 
 <p align="center">
   <img
-    src="./assets/versions/github-account-8c59af413085.svg"
+    src="./assets/versions/github-account-9089dbf90074.svg"
     height="165"
     alt="Total stars earned and verified GitHub-indexed commits over the last 365 days and in the current calendar month"
   />
