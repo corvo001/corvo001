@@ -89,7 +89,7 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     .eye-line > * {{ animation: eye-in 920ms cubic-bezier(.2,.7,.2,1) both; }}
     .eye-pupil {{
       fill: var(--signal);
-      animation: pupil-in 380ms 620ms ease-out both, look-around 7s 1s ease-in-out infinite;
+      animation: pupil-in 380ms 620ms ease-out both, look-around 28s 1s ease-in-out infinite;
     }}
     .profile-cursor {{ animation: cursor-blink 1.1s step-end infinite; }}
     .rule-highlight {{
@@ -104,10 +104,17 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     @keyframes settle {{ from {{ opacity: 0; transform: translateY(5px); }} }}
     @keyframes eye-in {{ from {{ opacity: 0; stroke-dasharray: 0 100; }} to {{ opacity: 1; stroke-dasharray: 100 0; }} }}
     @keyframes pupil-in {{ from {{ opacity: 0; }} }}
+    /* Four distinct glances start seven seconds apart. */
     @keyframes look-around {{
-      0%, 52.86%, 100% {{ transform: translate(0, 0); }}
-      12.69%, 23.26% {{ transform: translate(5px, -.8px); }}
-      34.89%, 41.76% {{ transform: translate(2px, 3.8px); }}
+      0%, 13.21%, 25%, 36.25%, 50%, 62.68%, 75%, 87.86%, 100% {{ transform: translate(0, 0); }}
+      3.17%, 5.82% {{ transform: translate(5px, -.8px); }}
+      8.72%, 10.44% {{ transform: translate(2px, 3.8px); }}
+      27.4%, 29.11% {{ transform: translate(-4.4px, 1.25px); }}
+      32.14%, 33.57% {{ transform: translate(.7px, -3.6px); }}
+      52.86%, 56.25% {{ transform: translate(-.9px, 4.5px); }}
+      58.04%, 59.86% {{ transform: translate(4.2px, 1.5px); }}
+      78.57%, 81.43% {{ transform: translate(2.25px, -4.2px); }}
+      83.39%, 85.71% {{ transform: translate(-3.7px, -.3px); }}
     }}
     @keyframes bar-in {{ from {{ transform: scaleX(0); }} }}
     @keyframes arc-in {{ from {{ stroke-dasharray: 0 100; }} }}
