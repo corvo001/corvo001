@@ -7,12 +7,6 @@
 </p>
 
 <p align="center">
-  Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a>
-</p>
-
-## Stats
-
-<p align="center">
   <img
     src="./assets/versions/github-account-e408b2c9fb21.svg"
     height="165"
@@ -23,4 +17,9 @@
     height="165"
     alt="Activity Languages, share of detected code bytes across owned public and private repositories"
   />
+
+<p align="center">
+  Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a>
+</p>
+  
 </p>
