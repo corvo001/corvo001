@@ -10,7 +10,8 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     if mobile:
         width, height = 460, 646
         eye = render_eye(198, 30, 64, 124)
-        identity_x, prompt_y = 230, 172
+        identity_x = 230
+        prompt_x, prompt_y, cursor_x = 223, 172, 274
         headline_y, skills_y = 211, 239
         anchor = ' text-anchor="middle"'
         stats_x, stats_y, stats_width = 41, 290, 378
@@ -19,7 +20,8 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     else:
         width, height = 900, 417
         eye = render_eye(112, 34, 75, 146)
-        identity_x, prompt_y = 255, 71
+        identity_x = 255
+        prompt_x, prompt_y, cursor_x = identity_x, 71, 349
         headline_y, skills_y = 118, 152
         anchor = ""
         stats_x, stats_y, stats_width = 49, 235, 375
@@ -28,7 +30,6 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
 
     stats = render_stats(stats_x, stats_y, stats_width, commits, monthly_commits, stars, snapshot)
     legend, shares = render_languages(languages_x, languages_y, languages_width, languages)
-    cursor = '' if mobile else '\n    <rect class="profile-cursor" x="359" y="60" width="7" height="12" rx="1"/>'
     description = escape(
         "Daniel Cuervo, Software Developer · CORVO. "
         f"{stars:,} stars earned. {commits:,} indexed commits in the last {COMMIT_WINDOW_DAYS} days. "
@@ -75,15 +76,26 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     .identity {{ animation: settle 760ms 80ms ease-out both; }}
     .eye-line {{ fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }}
     .eye-line > * {{ animation: eye-in 920ms cubic-bezier(.2,.7,.2,1) both; }}
-    .eye-pupil {{ fill: var(--signal); animation: pupil-in 380ms 620ms ease-out both; }}
-    .profile-cursor {{ animation: cursor-in 6s ease-in-out infinite; }}
+    .eye-pupil {{
+      fill: var(--signal);
+      animation: pupil-in 380ms 620ms ease-out both, look-around 3.7s 1s ease-in-out;
+    }}
+    .profile-cursor {{ opacity: .82; animation: cursor-pulse 1.2s 850ms ease-in-out 3; }}
     @keyframes appear {{ from {{ opacity: 0; }} }}
     @keyframes settle {{ from {{ opacity: 0; transform: translateY(5px); }} }}
     @keyframes eye-in {{ from {{ opacity: 0; stroke-dasharray: 0 100; }} to {{ opacity: 1; stroke-dasharray: 100 0; }} }}
     @keyframes pupil-in {{ from {{ opacity: 0; }} }}
+    @keyframes look-around {{
+      0%, 100% {{ transform: translate(0, 0); }}
+      24%, 44% {{ transform: translate(5px, -.8px); }}
+      66%, 79% {{ transform: translate(2px, 3.8px); }}
+    }}
     @keyframes bar-in {{ from {{ transform: scaleX(0); }} }}
     @keyframes arc-in {{ from {{ stroke-dasharray: 0 100; }} }}
-    @keyframes cursor-in {{ 0%, 100% {{ opacity: .35; }} 50% {{ opacity: .85; }} }}
+    @keyframes cursor-pulse {{
+      0%, 34%, 100% {{ opacity: .82; }}
+      62%, 76% {{ opacity: .15; }}
+    }}
     @keyframes signal-glitch {{
       0%, 29%, 32%, 100% {{ transform: translateX(0); filter: none; }}
       30% {{ transform: translateX(1.4px); filter: drop-shadow(-2px 0 var(--signal)); }}
@@ -102,9 +114,10 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
   <path d="{separator}" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>
   {eye}
   <g class="identity"{anchor}>
-    <text class="prompt" x="{identity_x}" y="{prompt_y}">&gt; CORVO</text>
+    <text class="prompt" x="{prompt_x}" y="{prompt_y}">&gt; CORVO</text>
+    <rect class="profile-cursor" x="{cursor_x}" y="{prompt_y - 11}" width="7" height="12" rx="1" aria-hidden="true"/>
     <text class="headline" x="{identity_x}" y="{headline_y}">Software Developer</text>
-    <text class="skills" x="{identity_x}" y="{skills_y}">C++ · Python · Rust</text>{cursor}
+    <text class="skills" x="{identity_x}" y="{skills_y}">C++ · Python · Rust</text>
   </g>
   {stats}
   {legend}
