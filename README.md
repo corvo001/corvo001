@@ -14,9 +14,9 @@
 
 <p align="center">
   <img
-    src="./assets/versions/github-account-5f6cfdb7c7d5.svg"
+    src="./assets/versions/github-account-9f60699cba6f.svg"
     width="390"
-    alt="Verified GitHub-indexed commits in public and private repositories over the last 365 days"
+    alt="Verified GitHub-indexed commits over the last 365 days and average commits per day"
   />
   <img
     src="./assets/versions/top-languages-946040a63da9.svg"

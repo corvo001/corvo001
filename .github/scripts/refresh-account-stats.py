@@ -11,6 +11,9 @@ from xml.etree import ElementTree
 from render_languages import render_languages
 
 
+COMMIT_WINDOW_DAYS = 365
+
+
 ACCOUNT_QUERY = """
 query($endCursor: String) {
   viewer {
@@ -48,37 +51,49 @@ def verify_pages(pages, count, expected):
 
 
 def render_account(commits, snapshot):
+    average = commits / COMMIT_WINDOW_DAYS
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
   <title id="title">Commit Activity</title>
-  <desc id="description">{commits:,} GitHub-indexed commits in the last 365 days, on default branches of accessible public and private repositories. Authenticated snapshot from {snapshot}.</desc>
+  <desc id="description">{commits:,} GitHub-indexed commits in the last {COMMIT_WINDOW_DAYS} days, on default branches of accessible public and private repositories. Average: {average:.2f} commits per day. Authenticated snapshot from {snapshot}.</desc>
   <style>
-    text {{ font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }}
+    text {{ font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; text-anchor: middle; }}
     .header {{ fill: #58a6ff; font-size: 18px; font-weight: 600; }}
     .caption {{ fill: #a2acb9; font-size: 11px; }}
-    .value {{ font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }}
+    .value, .average {{ font-weight: 700; font-variant-numeric: tabular-nums; }}
+    .value {{ font-size: 41px; }}
+    .average {{ font-size: 25px; }}
+    .ring {{ fill: none; stroke: #58a6ff; stroke-width: 4; }}
+    .ring-outline {{ stroke-opacity: .8; animation: draw 900ms ease-out both; }}
     .reading {{ animation: appear 350ms ease-out both; }}
+    @keyframes draw {{ from {{ stroke-dashoffset: 100; }} to {{ stroke-dashoffset: 0; }} }}
     @keyframes appear {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
     @media (prefers-color-scheme: light) {{
       text {{ fill: #24292f; }}
       .header {{ fill: #0550ae; }}
       .caption {{ fill: #57606a; }}
+      .ring {{ stroke: #0969da; }}
     }}
-    @media (prefers-reduced-motion: reduce) {{ .reading {{ animation: none; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .reading, .ring-outline {{ animation: none; }} }}
   </style>
-  <text class="header" x="25" y="35">Commit Activity</text>
+  <text class="header" x="233.5" y="35">Commit Activity</text>
   <g class="reading">
-    <text class="value" x="25" y="103">{commits:,}</text>
-    <text x="25" y="130">Indexed commits · last 365 days</text>
+    <text class="value" x="143" y="101">{commits:,}</text>
+    <text x="143" y="122">Indexed commits · last {COMMIT_WINDOW_DAYS} days</text>
+    <text class="average" x="324" y="100">{average:.2f}</text>
+    <text class="caption" x="324" y="117">avg. commits/day</text>
   </g>
-  <text class="caption" x="25" y="163">Public and private repositories · default branches</text>
-  <text class="caption" x="25" y="180">Snapshot {snapshot:%d %b %Y}</text>
+  <circle class="ring" cx="324" cy="98" r="43" stroke-opacity=".18"/>
+  <circle class="ring ring-outline" cx="324" cy="98" r="43" pathLength="100"
+    stroke-dasharray="100" transform="rotate(-90 324 98)"/>
+  <text class="caption" x="233.5" y="163">Public and private repositories · default branches</text>
+  <text class="caption" x="233.5" y="180">Snapshot {snapshot:%d %b %Y}</text>
 </svg>
 '''
 
 
 def run(login, output_dir):
     today = date.today()
-    start = today - timedelta(days=364)
+    start = today - timedelta(days=COMMIT_WINDOW_DAYS - 1)
     pages = [
         page["data"]["viewer"]
         for page in github("graphql", "--paginate", "--slurp", "-f", f"query={ACCOUNT_QUERY}")
