@@ -89,7 +89,7 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     .eye-line > * {{ animation: eye-in 920ms cubic-bezier(.2,.7,.2,1) both; }}
     .eye-pupil {{
       fill: var(--signal);
-      animation: pupil-in 380ms 620ms ease-out both, look-around 10s 1s ease-in-out infinite;
+      animation: pupil-in 380ms 620ms ease-out both, look-around 7s 1s ease-in-out infinite;
     }}
     .profile-cursor {{ animation: cursor-blink 1.1s step-end infinite; }}
     .rule-highlight {{
@@ -98,16 +98,16 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
       stroke-width: 1.3;
       stroke-linecap: round;
       opacity: 0;
-      animation: rule-sweep 1.45s 1.3s ease-out;
+      animation: rule-sweep 7s 1.3s ease-out infinite;
     }}
     @keyframes appear {{ from {{ opacity: 0; }} }}
     @keyframes settle {{ from {{ opacity: 0; transform: translateY(5px); }} }}
     @keyframes eye-in {{ from {{ opacity: 0; stroke-dasharray: 0 100; }} to {{ opacity: 1; stroke-dasharray: 100 0; }} }}
     @keyframes pupil-in {{ from {{ opacity: 0; }} }}
     @keyframes look-around {{
-      0%, 37%, 100% {{ transform: translate(0, 0); }}
-      8.88%, 16.28% {{ transform: translate(5px, -.8px); }}
-      24.42%, 29.23% {{ transform: translate(2px, 3.8px); }}
+      0%, 52.86%, 100% {{ transform: translate(0, 0); }}
+      12.69%, 23.26% {{ transform: translate(5px, -.8px); }}
+      34.89%, 41.76% {{ transform: translate(2px, 3.8px); }}
     }}
     @keyframes bar-in {{ from {{ transform: scaleX(0); }} }}
     @keyframes arc-in {{ from {{ stroke-dasharray: 0 100; }} }}
@@ -122,8 +122,8 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     }}
     @keyframes rule-sweep {{
       0% {{ opacity: 0; stroke-dashoffset: 8; }}
-      28% {{ opacity: .62; }}
-      100% {{ opacity: 0; stroke-dashoffset: -100; }}
+      5.8% {{ opacity: .62; }}
+      20.71%, 100% {{ opacity: 0; stroke-dashoffset: -100; }}
     }}
     @media (prefers-color-scheme: light) {{
       svg {{
