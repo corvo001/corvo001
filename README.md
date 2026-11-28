@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/corvo001#js-contribution-activity-description"><img
-      src="./assets/github-stats.svg"
+      src="./assets/github-activity.svg"
       height="165"
       alt="GitHub contributions over the last 7, 30, and 90 days and year, with active days"
     /></a>

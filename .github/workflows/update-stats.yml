@@ -32,7 +32,7 @@ jobs:
             --header 'Accept-Language: en-US,en;q=0.9' \
             "https://github.com/users/$PROFILE/contributions" \
             --output .stats-tmp/contributions.html
-          python3 .github/scripts/render-activity.py assets/github-stats.svg \
+          python3 .github/scripts/render-activity.py assets/github-activity.svg \
             < .stats-tmp/contributions.html
 
       - name: Generate top languages
@@ -75,7 +75,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/github-stats.svg assets/top-languages.svg
+          git add -- assets/github-activity.svg assets/top-languages.svg
 
           if git diff --cached --quiet; then
             echo "Cards are already up to date."
