@@ -1,7 +1,6 @@
 """Render the CORVO profile and its live aggregate statistics as one SVG."""
 
 from html import escape
-from json import dumps
 
 from profile_eye import render_eye
 from profile_metrics import COMMIT_WINDOW_DAYS, render_languages, render_stats
@@ -42,7 +41,6 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" aria-labelledby="profile-title profile-description">
   <title id="profile-title">Daniel Cuervo · CORVO</title>
   <desc id="profile-description">{description}</desc>
-  <metadata id="commit-periods">{dumps(periods)}</metadata>
   <defs>
     <linearGradient id="rules">
       <stop class="edge-stop" stop-opacity=".35"/>
@@ -93,7 +91,7 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
       fill: var(--signal);
       animation: pupil-in 380ms 620ms ease-out both, look-around 3.7s 1s ease-in-out;
     }}
-    .profile-cursor {{ animation: cursor-in 6s ease-in-out infinite; }}
+    .profile-cursor {{ animation: cursor-blink 1.1s step-end infinite; }}
     .rule-highlight {{
       fill: none;
       stroke: var(--signal);
@@ -113,7 +111,10 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     }}
     @keyframes bar-in {{ from {{ transform: scaleX(0); }} }}
     @keyframes arc-in {{ from {{ stroke-dasharray: 0 100; }} }}
-    @keyframes cursor-in {{ 0%, 100% {{ opacity: .35; }} 50% {{ opacity: .85; }} }}
+    @keyframes cursor-blink {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0; }}
+    }}
     @keyframes signal-glitch {{
       0%, 29%, 32%, 100% {{ transform: translateX(0); filter: none; }}
       30% {{ transform: translateX(.9px); filter: drop-shadow(-1px 0 var(--signal)); }}
