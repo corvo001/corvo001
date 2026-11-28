@@ -13,23 +13,23 @@ def render_stats(x: int, y: int, width: int, commits: int, monthly_commits: int,
                  stars: int, snapshot: date) -> str:
     center = width - 42
     rows = []
-    for index, (label, value) in enumerate((
-        ("Total Stars Earned", f"{stars:,}"),
-        (f"Commits (last {COMMIT_WINDOW_DAYS} days)", f"{commits:,}"),
-        ("Repositories", "Public + private"),
-        ("Snapshot", f"{snapshot:%d %b %Y}"),
+    for index, (label, value, emphasis) in enumerate((
+        ("Total Stars Earned", f"{stars:,}", ""),
+        (f"Commits (last {COMMIT_WINDOW_DAYS} days)", f"{commits:,}", " commit-total"),
+        ("Repositories", "Public + private", ""),
+        ("Snapshot", f"{snapshot:%d %b %Y}", ""),
     )):
         baseline = 54 + index * 26
         rows.append(
             f'  <g class="row" style="animation-delay:{460 + 80 * index}ms">\n'
             f'    <text class="metric-label" x="0" y="{baseline}">{label}</text>\n'
-            f'    <text class="metric-value" x="{width - 104}" y="{baseline}" '
+            f'    <text class="metric-value{emphasis}" x="{width - 104}" y="{baseline}" '
             f'text-anchor="end">{value}</text>\n'
             '  </g>'
         )
     rows_markup = "\n".join(rows)
     return f'''<g transform="translate({x} {y})">
-  <text class="section-title" x="0" y="20">GitHub Stats</text>
+  <text class="section-title" x="0" y="20">GITHUB STATS</text>
 {rows_markup}
   <circle class="month-track" cx="{center}" cy="91" r="39" aria-hidden="true"/>
   <circle class="month-arc" cx="{center}" cy="91" r="39" pathLength="100"
@@ -89,14 +89,14 @@ def render_languages(x: int, y: int, width: int, languages) -> tuple[str, str]:
     summary = "Share of detected code bytes in owned public and private repositories, excluding forks."
     if not rows:
         return (f'''<g transform="translate({x} {y})">
-  <text class="section-title" x="0" y="20">Activity Languages</text>
+  <text class="section-title" x="0" y="20">ACTIVITY LANGUAGES</text>
   <text class="meta" x="0" y="52">No language data</text>
 </g>''', f"{summary} No language data.")
 
     segments_markup = "\n".join(segments)
     legend_markup = "\n".join(legend)
     return (f'''<g transform="translate({x} {y})">
-  <text class="section-title" x="0" y="20">Activity Languages</text>
+  <text class="section-title" x="0" y="20">ACTIVITY LANGUAGES</text>
   <defs><clipPath id="profile-language-bar"><rect x="0" y="42" width="{width}" height="10" rx="5"/></clipPath></defs>
   <g clip-path="url(#profile-language-bar)">
     <g class="language-bar">

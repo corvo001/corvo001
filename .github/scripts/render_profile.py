@@ -8,7 +8,7 @@ from profile_metrics import COMMIT_WINDOW_DAYS, render_languages, render_stats
 
 def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=False):
     if mobile:
-        width, height = 460, 646
+        width, height = 460, 636
         eye = render_eye(198, 30, 64, 124)
         identity_x = 230
         prompt_x, prompt_y, cursor_x = 223, 172, 274
@@ -16,9 +16,10 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
         anchor = ' text-anchor="middle"'
         stats_x, stats_y, stats_width = 41, 290, 378
         languages_x, languages_y, languages_width = 41, 469, 378
-        separator = "M41 265H419 M41 451H419 M41 630H419"
+        identity_rule = "M41 265H419"
+        stats_rules = "M41 451H419 M41 630H419"
     else:
-        width, height = 900, 417
+        width, height = 900, 407
         eye = render_eye(112, 34, 75, 146)
         identity_x = 255
         prompt_x, prompt_y, cursor_x = identity_x, 71, 349
@@ -26,7 +27,8 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
         anchor = ""
         stats_x, stats_y, stats_width = 49, 235, 375
         languages_x, languages_y, languages_width = 491, 235, 360
-        separator = "M49 207H851 M455 239V379 M49 401H851 M219 54V163"
+        identity_rule = "M49 207H851"
+        stats_rules = "M455 239V379 M49 401H851 M219 54V163"
 
     stats = render_stats(stats_x, stats_y, stats_width, commits, monthly_commits, stars, snapshot)
     legend, shares = render_languages(languages_x, languages_y, languages_width, languages)
@@ -55,21 +57,24 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     }}
     .edge-stop {{ stop-color: var(--edge); }}
     .prompt, .profile-cursor {{ fill: var(--signal); }}
-    .prompt, .skills, .metric-value, .language-value, .meta, .month-label {{
+    .prompt, .skills, .section-title, .metric-value, .language-value, .meta, .month-label {{
       font-family: ui-monospace, Consolas, 'Liberation Mono', monospace;
     }}
     .prompt {{ font-size: 15px; letter-spacing: 2.8px; font-weight: 600; }}
     .headline {{ fill: var(--ink); font-size: {37 if mobile else 44}px; font-weight: 630; letter-spacing: -1.3px; animation: signal-glitch 13s step-end infinite; }}
     .skills {{ fill: var(--muted); font-size: 15px; letter-spacing: 1.15px; }}
-    .section-title {{ fill: var(--signal); font-size: 19px; font-weight: 620; letter-spacing: -.15px; }}
-    .metric-label, .language-label {{ fill: var(--ink); font-size: 15px; }}
-    .metric-value, .language-value {{ fill: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }}
+    .section-title {{ fill: var(--signal); font-size: 15px; font-weight: 600; letter-spacing: 1.15px; }}
+    .metric-label, .language-label {{ font-size: 15px; }}
+    .metric-label, .language-value {{ fill: var(--muted); }}
+    .metric-value, .language-label {{ fill: var(--ink); }}
+    .metric-value, .language-value {{ font-size: 14px; font-variant-numeric: tabular-nums; }}
+    .commit-total {{ font-size: 18px; font-weight: 650; }}
     .meta {{ fill: var(--muted); font-size: 13px; }}
     .month-track, .month-arc {{ fill: none; stroke-width: 3; }}
-    .month-track {{ stroke: var(--bar); }}
+    .month-track {{ stroke: var(--bar); stroke-width: 2; }}
     .month-arc {{ stroke: var(--signal); stroke-linecap: round; animation: arc-in 950ms 170ms ease-out both; }}
-    .month-value {{ fill: var(--ink); font-size: 26px; font-weight: 670; font-variant-numeric: tabular-nums; }}
-    .month-label {{ fill: var(--muted); font-size: 12px; }}
+    .month-value {{ fill: var(--ink); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }}
+    .month-label {{ fill: var(--muted); font-size: 12px; letter-spacing: .85px; }}
     .language-bar {{ transform-box: fill-box; transform-origin: left center; animation: bar-in 650ms 230ms ease-out both; }}
     .language-track {{ fill: var(--bar); }}
     .row {{ animation: appear 390ms ease-out both; }}
@@ -81,6 +86,14 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
       animation: pupil-in 380ms 620ms ease-out both, look-around 3.7s 1s ease-in-out;
     }}
     .profile-cursor {{ opacity: .82; animation: cursor-pulse 1.2s 850ms ease-in-out 3; }}
+    .rule-highlight {{
+      fill: none;
+      stroke: var(--signal);
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      opacity: 0;
+      animation: rule-sweep 1.45s 1.3s ease-out;
+    }}
     @keyframes appear {{ from {{ opacity: 0; }} }}
     @keyframes settle {{ from {{ opacity: 0; transform: translateY(5px); }} }}
     @keyframes eye-in {{ from {{ opacity: 0; stroke-dasharray: 0 100; }} to {{ opacity: 1; stroke-dasharray: 100 0; }} }}
@@ -98,8 +111,13 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     }}
     @keyframes signal-glitch {{
       0%, 29%, 32%, 100% {{ transform: translateX(0); filter: none; }}
-      30% {{ transform: translateX(1.4px); filter: drop-shadow(-2px 0 var(--signal)); }}
-      31% {{ transform: translateX(-1px); filter: drop-shadow(1px 0 var(--signal)); }}
+      30% {{ transform: translateX(.9px); filter: drop-shadow(-1px 0 var(--signal)); }}
+      31% {{ transform: translateX(-.6px); filter: drop-shadow(.75px 0 var(--signal)); }}
+    }}
+    @keyframes rule-sweep {{
+      0% {{ opacity: 0; stroke-dashoffset: 8; }}
+      28% {{ opacity: .62; }}
+      100% {{ opacity: 0; stroke-dashoffset: -100; }}
     }}
     @media (prefers-color-scheme: light) {{
       svg {{
@@ -108,10 +126,12 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
       }}
     }}
     @media (prefers-reduced-motion: reduce) {{
-      .row, .identity, .headline, .eye-line > *, .eye-pupil, .profile-cursor, .month-arc, .language-bar {{ animation: none; }}
+      .row, .identity, .headline, .eye-line > *, .eye-pupil, .profile-cursor,
+      .month-arc, .language-bar, .rule-highlight {{ animation: none; }}
     }}
   </style>
-  <path d="{separator}" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>
+  <path d="{identity_rule} {stats_rules}" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>
+  <path class="rule-highlight" d="{identity_rule}" pathLength="100" stroke-dasharray="7 100" aria-hidden="true"/>
   {eye}
   <g class="identity"{anchor}>
     <text class="prompt" x="{prompt_x}" y="{prompt_y}">&gt; CORVO</text>
