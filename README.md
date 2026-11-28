@@ -2,7 +2,7 @@
   <img
     src="./assets/corvo-eye-banner.svg"
     width="1000"
-    alt="Daniel Cuervo — Desarrollador tecnológico · CORVO"
+    alt="Daniel Cuervo — Desarrollador de software · CORVO"
   />
 </p>
 
