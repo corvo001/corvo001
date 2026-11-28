@@ -80,7 +80,7 @@ def render_account(commits, snapshot):
     <text class="value" x="143" y="101">{commits:,}</text>
     <text x="143" y="122">Indexed commits · last {COMMIT_WINDOW_DAYS} days</text>
     <text class="average" x="324" y="100">{average:.2f}</text>
-    <text class="caption" x="324" y="117">avg. commits/day</text>
+    <text class="caption" x="324" y="117">commits/day</text>
   </g>
   <circle class="ring" cx="324" cy="98" r="43" stroke-opacity=".18"/>
   <circle class="ring ring-outline" cx="324" cy="98" r="43" pathLength="100"

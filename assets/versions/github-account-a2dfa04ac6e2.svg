@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
   <title id="title">Commit Activity</title>
-  <desc id="description">1,299 GitHub-indexed commits in the last 365 days, on default branches of accessible public and private repositories. Average: 3.56 commits per day. Authenticated snapshot from 2026-11-28.</desc>
+  <desc id="description">1,300 GitHub-indexed commits in the last 365 days, on default branches of accessible public and private repositories. Average: 3.56 commits per day. Authenticated snapshot from 2026-11-28.</desc>
   <style>
     text { font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; text-anchor: middle; }
     .header { fill: #58a6ff; font-size: 18px; font-weight: 600; }
@@ -23,10 +23,10 @@
   </style>
   <text class="header" x="233.5" y="35">Commit Activity</text>
   <g class="reading">
-    <text class="value" x="143" y="101">1,299</text>
+    <text class="value" x="143" y="101">1,300</text>
     <text x="143" y="122">Indexed commits · last 365 days</text>
     <text class="average" x="324" y="100">3.56</text>
-    <text class="caption" x="324" y="117">avg. commits/day</text>
+    <text class="caption" x="324" y="117">commits/day</text>
   </g>
   <circle class="ring" cx="324" cy="98" r="43" stroke-opacity=".18"/>
   <circle class="ring ring-outline" cx="324" cy="98" r="43" pathLength="100"
