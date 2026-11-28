@@ -19,6 +19,7 @@ def render_languages(languages, snapshot):
     legend_items = []
     shares = []
     cumulative_bytes = 0
+    bar_width = 285
     for index, entry in enumerate(rows):
         name = escape(entry["name"])
         color = entry.get("color") or ""
@@ -31,12 +32,12 @@ def render_languages(languages, snapshot):
             share = "&lt;0.01%"
         shares.append(f"{name} {share}")
 
-        left = 25 + 250 * cumulative_bytes / total
+        left = 25 + bar_width * cumulative_bytes / total
         cumulative_bytes += byte_count
-        right = 25 + 250 * cumulative_bytes / total
+        right = 25 + bar_width * cumulative_bytes / total
         bar_segments.append(f'      <path d="M{left:.3f} 55H{right:.3f}V63H{left:.3f}Z" fill="{color}"/>')
 
-        x = 25 + (index % 2) * 125
+        x = 25 + (index % 2) * 145
         y = 84 + (index // 2) * 20
         legend_items.append(
             f'    <g class="legend-item" style="animation-delay:{400 + index * 75}ms">\n'
@@ -54,8 +55,8 @@ def render_languages(languages, snapshot):
 
     segments = "\n".join(bar_segments)
     legend = "\n".join(legend_items)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="300" height="140" viewBox="0 0 300 140" role="img" aria-labelledby="title description">
-  <title id="title">Repository languages</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="335" height="195" viewBox="0 0 335 195" role="img" aria-labelledby="title description">
+  <title id="title">Activity Languages</title>
   <desc id="description">{description} Authenticated snapshot from {snapshot}.</desc>
   <style>
     text {{ font: 11px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }}
@@ -71,9 +72,9 @@ def render_languages(languages, snapshot):
     @media (prefers-reduced-motion: reduce) {{ .bar, .legend-item {{ animation: none; }} }}
   </style>
   <defs>
-    <clipPath id="language-bar"><rect x="25" y="55" width="250" height="8" rx="4"/></clipPath>
+    <clipPath id="language-bar"><rect x="25" y="55" width="{bar_width}" height="8" rx="4"/></clipPath>
   </defs>
-  <text class="header" x="25" y="35">Repository languages</text>
+  <text class="header" x="25" y="35">Activity Languages</text>
   <g clip-path="url(#language-bar)">
     <g class="bar">
 {segments}
