@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="646" viewBox="0 0 460 646" role="img" aria-labelledby="profile-title profile-description">
   <title id="profile-title">Daniel Cuervo · CORVO</title>
-  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,308 indexed commits in the last 365 days. 427 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Updated 28 Nov 2026.</desc>
+  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,309 indexed commits in the last 365 days. 428 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Updated 28 Nov 2026.</desc>
   <defs>
     <linearGradient id="rules">
       <stop class="edge-stop" stop-opacity=".35"/>
@@ -97,7 +97,7 @@
   </g>
   <g class="row" style="animation-delay:540ms">
     <text class="metric-label" x="0" y="80">Commits (last 365 days)</text>
-    <text class="metric-value" x="274" y="80" text-anchor="end">1,308</text>
+    <text class="metric-value" x="274" y="80" text-anchor="end">1,309</text>
   </g>
   <g class="row" style="animation-delay:620ms">
     <text class="metric-label" x="0" y="106">Repositories</text>
@@ -111,7 +111,7 @@
   <circle class="month-arc" cx="336" cy="91" r="39" pathLength="100"
           stroke-dasharray="18 100" transform="rotate(-90 336 91)" aria-hidden="true"/>
   <g class="row" style="animation-delay:650ms" text-anchor="middle">
-    <text class="month-value" x="336" y="93">427</text>
+    <text class="month-value" x="336" y="93">428</text>
     <text class="month-label" x="336" y="112">Nov</text>
   </g>
 </g>
