@@ -15,6 +15,4 @@
   - **Languages.** Share of code bytes GitHub detects in owned public and private repositories, excluding forks.
 </details>
 
-<p align="center">
-  <small>Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a></small>
-</p>
+<h5 align="center">Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a></h5>
