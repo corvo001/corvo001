@@ -14,9 +14,9 @@
 
 <p align="center">
   <img
-    src="./assets/versions/github-account-099eb056cc15.svg"
+    src="./assets/versions/github-account-1a33ac89db7d.svg"
     height="165"
-    alt="Verified GitHub-indexed commits over the last 365 days and average commits per day"
+    alt="Verified GitHub-indexed commits over the last 365 days and in the current calendar month"
   />
   <img
     src="./assets/versions/top-languages-5d615d42047a.svg"

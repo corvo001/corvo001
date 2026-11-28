@@ -50,11 +50,21 @@ def verify_pages(pages, count, expected):
         raise SystemExit("GitHub returned an incomplete result. The published cards were preserved.")
 
 
-def render_account(commits, snapshot):
-    average = commits / COMMIT_WINDOW_DAYS
+def count_commits(login, start, end):
+    result = github(
+        "search/commits", "-X", "GET", "-F", "per_page=1",
+        "-f", f"q=author:{login} author-date:{start}..{end}",
+        "--jq", "{total_count,incomplete_results}",
+    )
+    if result["incomplete_results"]:
+        raise SystemExit("The authenticated commit search was incomplete.")
+    return result["total_count"]
+
+
+def render_account(commits, monthly_commits, snapshot):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
   <title id="title">Daniel Cuervo's GitHub Stats</title>
-  <desc id="description">{commits:,} GitHub-indexed commits in the last {COMMIT_WINDOW_DAYS} days, on default branches of accessible public and private repositories. Average: {average:.2f} commits per day. Authenticated snapshot from {snapshot}.</desc>
+  <desc id="description">{commits:,} GitHub-indexed commits in the last {COMMIT_WINDOW_DAYS} days across accessible public and private repositories. {monthly_commits:,} commits in {snapshot:%B %Y} through {snapshot:%d %b %Y}.</desc>
   <style>
     text {{ font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }}
     .header {{ fill: #58a6ff; font-size: 18px; font-weight: 600; }}
@@ -62,8 +72,8 @@ def render_account(commits, snapshot):
     .icon {{ fill: #58a6ff; }}
     .line-icon {{ fill: none; stroke: #58a6ff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }}
     .stat {{ font-weight: 600; }}
-    .value, .average {{ font-weight: 700; font-variant-numeric: tabular-nums; }}
-    .average {{ font-size: 24px; }}
+    .value, .monthly {{ font-weight: 700; font-variant-numeric: tabular-nums; }}
+    .monthly {{ font-size: 24px; }}
     .ring {{ fill: none; stroke: #58a6ff; stroke-width: 6; }}
     .ring-accent {{ stroke-opacity: .8; stroke-linecap: round; animation: draw 1s ease-out both; }}
     .reading {{ animation: appear 350ms 150ms ease-out both; }}
@@ -86,24 +96,20 @@ def render_account(commits, snapshot):
     <text class="value" x="270" y="67.5" text-anchor="end">{commits:,}</text>
     <g class="line-icon" aria-hidden="true">
       <path d="M28 82h10v12H28a2 2 0 0 1-2-2V84a2 2 0 0 1 2-2Zm-2 9h12"/>
-      <path d="M29 111v7m0-5c0-2 7-1 7-4"/>
-      <circle cx="29" cy="109" r="1.7"/><circle cx="29" cy="120" r="1.7"/><circle cx="36" cy="107" r="1.7"/>
-      <rect x="26" y="133" width="13" height="11" rx="1.5"/>
-      <path d="M29 131v4m7-4v4m-10 2h13"/>
+      <rect x="26" y="108" width="13" height="11" rx="1.5"/>
+      <path d="M29 106v4m7-4v4m-10 2h13"/>
     </g>
     <text class="stat" x="50" y="92.5">Repositories</text>
     <text class="stat" x="270" y="92.5" text-anchor="end">Public + private</text>
-    <text class="stat" x="50" y="117.5">Branches</text>
-    <text class="stat" x="270" y="117.5" text-anchor="end">Default</text>
-    <text class="stat" x="50" y="142.5">Snapshot</text>
-    <text class="stat" x="270" y="142.5" text-anchor="end">{snapshot:%d %b %Y}</text>
+    <text class="stat" x="50" y="117.5">Snapshot</text>
+    <text class="stat" x="270" y="117.5" text-anchor="end">{snapshot:%d %b %Y}</text>
   </g>
   <circle class="ring" cx="380.5" cy="110.5" r="40" stroke-opacity=".2"/>
   <circle class="ring ring-accent" cx="380.5" cy="110.5" r="40" pathLength="100"
     stroke-dasharray="18 100" transform="rotate(-90 380.5 110.5)"/>
   <g class="reading" text-anchor="middle">
-    <text class="average" x="380.5" y="111">{average:.2f}</text>
-    <text class="caption" x="380.5" y="127">commits/day</text>
+    <text class="monthly" x="380.5" y="111">{monthly_commits:,}</text>
+    <text class="caption" x="380.5" y="127">{snapshot:%b} commits</text>
   </g>
 </svg>
 '''
@@ -143,21 +149,16 @@ def run(login, output_dir):
         today,
     )
 
-    commit_result = github(
-        "search/commits", "-X", "GET", "-F", "per_page=1",
-        "-f", f"q=author:{login} author-date:{start}..{today}",
-        "--jq", "{total_count,incomplete_results}",
-    )
-    if commit_result["incomplete_results"]:
-        raise SystemExit("The authenticated commit search was incomplete.")
-    commits = commit_result["total_count"]
-    account_svg = render_account(commits, today)
+    commits = count_commits(login, start, today)
+    monthly_commits = count_commits(login, today.replace(day=1), today)
+    account_svg = render_account(commits, monthly_commits, today)
     ElementTree.fromstring(account_svg)
     ElementTree.fromstring(languages_svg)
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "github-account.svg").write_text(account_svg, encoding="utf-8")
     (output_dir / "top-languages.svg").write_text(languages_svg, encoding="utf-8")
-    print(f"Snapshot {today}: {commits:,} indexed commits, {len(language_sizes)} languages.")
+    print(f"Snapshot {today}: {commits:,} indexed commits over 365 days, "
+          f"{monthly_commits:,} this month, {len(language_sizes)} languages.")
 
 
 if __name__ == "__main__":
