@@ -1,6 +1,6 @@
 """Update README card URLs from the repository root.
 
-Usage: python3 .github/scripts/version_cards.py assets/github-activity.svg [assets/other.svg ...]
+Usage: python3 .github/scripts/version_cards.py assets/github-account.svg assets/top-languages.svg
 """
 
 import argparse
