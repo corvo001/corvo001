@@ -101,6 +101,8 @@ def run(login, output_dir):
     totals_by_start = {start: count_commits(login, start, today) for start in dict.fromkeys(starts.values())}
     commits = totals_by_start[starts["year"]]
     periods = {name: totals_by_start[starts[name]] for name in ("month", "week", "day")}
+    if max(periods.values()) > commits:
+        raise SystemExit("A commit period exceeded the 365-day total. The published cards were preserved.")
     panels = {
         "corvo-profile.svg": render_profile(commits, periods, stars, today, languages),
         "corvo-profile-mobile.svg": render_profile(commits, periods, stars, today, languages, mobile=True),

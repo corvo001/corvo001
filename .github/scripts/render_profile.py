@@ -30,12 +30,13 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
         identity_rule = "M49 207H851"
         stats_rules = "M455 239V379 M49 401H851 M219 54V163"
 
-    stats = render_stats(stats_x, stats_y, stats_width, commits, periods, stars, snapshot)
+    stats, monthly_share = render_stats(stats_x, stats_y, stats_width, commits, periods, stars, snapshot)
     legend, shares = render_languages(languages_x, languages_y, languages_width, languages)
     description = escape(
         "Daniel Cuervo, Software Developer · CORVO. "
         f"{stars:,} stars earned. {commits:,} indexed commits in the last {COMMIT_WINDOW_DAYS} days. "
-        f"{periods['month']:,} commits in {snapshot:%B %Y}. {shares} "
+        f"{periods['month']:,} commits in {snapshot:%B %Y} ({monthly_share:.1%} of the last {COMMIT_WINDOW_DAYS} days). "
+        f"{shares} "
         f"Updated {snapshot:%d %b %Y}."
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" aria-labelledby="profile-title profile-description">
@@ -71,9 +72,9 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     .metric-value, .language-value {{ font-size: 14px; font-variant-numeric: tabular-nums; }}
     .commit-total {{ font-size: 18px; font-weight: 650; }}
     .meta {{ fill: var(--muted); font-size: 13px; }}
-    .month-track, .month-arc {{ fill: none; stroke-width: 3; }}
+    .month-track, .period-arc {{ fill: none; stroke-width: 3; }}
     .month-track {{ stroke: var(--bar); stroke-width: 2; }}
-    .month-arc {{ stroke: var(--signal); stroke-linecap: round; animation: arc-in 950ms 170ms ease-out both; }}
+    .period-arc {{ stroke: var(--signal); stroke-linecap: round; animation: arc-in 950ms 170ms ease-out both; }}
     .month-value {{ fill: var(--ink); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }}
     .month-label {{ fill: var(--muted); font-size: 12px; letter-spacing: .85px; }}
     .commit-period {{ display: none; cursor: pointer; text-decoration: none; }}
@@ -140,7 +141,7 @@ def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     }}
     @media (prefers-reduced-motion: reduce) {{
       .row, .identity, .headline, .eye-line > *, .eye-pupil, .profile-cursor,
-      .month-arc, .language-bar, .rule-highlight {{ animation: none; }}
+      .period-arc, .language-bar, .rule-highlight {{ animation: none; }}
     }}
   </style>
   <path d="{identity_rule} {stats_rules}" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>

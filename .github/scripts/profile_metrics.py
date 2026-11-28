@@ -10,9 +10,10 @@ OTHER_COLOR = "#6e7681"
 
 
 def render_stats(x: int, y: int, width: int, commits: int, periods: dict[str, int],
-                 stars: int, snapshot: date) -> str:
+                 stars: int, snapshot: date) -> tuple[str, float]:
     center_x = width - 42
     center_y = 69
+    shares = {name: total / commits if commits else 0.0 for name, total in periods.items()}
     rows = []
     for index, (label, value, emphasis) in enumerate((
         ("Total Stars Earned", f"{stars:,}", ""),
@@ -37,25 +38,30 @@ def render_stats(x: int, y: int, width: int, commits: int, periods: dict[str, in
         ("month", snapshot.strftime("%b"), "week"),
     ):
         total = f"{periods[name]:,}"
+        share = shares[name]
+        arc = (
+            f'\n      <circle class="period-arc" r="39" pathLength="100" '
+            f'stroke-dasharray="{share * 100:.6f} 100" transform="rotate(-90)" aria-hidden="true"/>'
+            if share else ""
+        )
         period_links.append(f'''    <a class="commit-period" id="commits-{name}" href="#commits-{next_period}"
-        aria-label="{total} commits for the {name}. Show the {next_period}.">
+        aria-label="{total} commits for the {name} ({share:.1%} of the last {COMMIT_WINDOW_DAYS} days). Show the {next_period}.">{arc}
       <circle class="commit-hit" r="39" fill="transparent"/>
-      <text class="month-value" y="2">{total}</text>
-      <text class="month-label" y="21">{escape(label)}</text>
+      <g class="row" style="animation-delay:650ms">
+        <text class="month-value" y="2">{total}</text>
+        <text class="month-label" y="21">{escape(label)}</text>
+      </g>
     </a>''')
     period_markup = "\n".join(period_links)
-    return f'''<g transform="translate({x} {y})">
+    stats = f'''<g transform="translate({x} {y})">
   <text class="section-title" x="0" y="20">GITHUB STATS</text>
 {rows_markup}
   <g transform="translate({center_x} {center_y})" text-anchor="middle">
     <circle class="month-track" r="39" aria-hidden="true"/>
-    <circle class="month-arc" r="39" pathLength="100" stroke-dasharray="18 100"
-          transform="rotate(-90)" aria-hidden="true"/>
-    <g class="row" style="animation-delay:650ms">
 {period_markup}
-    </g>
   </g>
 </g>'''
+    return stats, shares["month"]
 
 
 def render_languages(x: int, y: int, width: int, languages) -> tuple[str, str]:
