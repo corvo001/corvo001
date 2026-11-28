@@ -1,205 +1,68 @@
-
-      <svg
-        width="300"
-        height="140"
-        viewBox="0 0 300 140"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-labelledby="descId"
-      >
-        <title id="titleId"></title>
-        <desc id="descId"></desc>
-        <style>
-          .header {
-            font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #58a6ff;
-            animation: fadeInAnimation 0.8s ease-in-out forwards;
-          }
-          @supports(-moz-appearance: auto) {
-            /* Selector detects Firefox */
-            .header { font-size: 15.5px; }
-          }
-          
-    @keyframes slideInAnimation {
-      from {
-        width: 0;
-      }
-      to {
-        width: calc(100%-100px);
-      }
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
+  <title id="title">Repository languages</title>
+  <desc id="description">Share of detected code bytes across owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Authenticated snapshot from 2026-11-28.</desc>
+  <style>
+    text { font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }
+    .header { fill: #58a6ff; font-size: 18px; font-weight: 600; }
+    .caption { fill: #a2acb9; font-size: 11px; }
+    .value { font-variant-numeric: tabular-nums; }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: reveal 650ms ease-out both; }
+    .legend-item { animation: fade 300ms ease-out both; }
+    @keyframes reveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-color-scheme: light) {
+      text { fill: #24292f; }
+      .header { fill: #0550ae; }
+      .caption { fill: #57606a; }
     }
-    @keyframes growWidthAnimation {
-      from {
-        width: 0;
-      }
-      to {
-        width: 100%;
-      }
-    }
-    .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #c9d1d9;
-    }
-    @supports(-moz-appearance: auto) {
-      /* Selector detects Firefox */
-      .stat { font-size:12px; }
-    }
-    .bold { font-weight: 700 }
-    .lang-name {
-      font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
-      fill: #c9d1d9;
-    }
-    .stagger {
-      opacity: 0;
-      animation: fadeInAnimation 0.3s ease-in-out forwards;
-    }
-    #rect-mask rect{
-      animation: slideInAnimation 1s ease-in-out forwards;
-    }
-    .lang-progress{
-      animation: growWidthAnimation 0.6s ease-in-out forwards;
-    }
-    
-
-          
-      /* Animations */
-      @keyframes scaleInAnimation {
-        from {
-          transform: translate(-5px, 5px) scale(0);
-        }
-        to {
-          transform: translate(-5px, 5px) scale(1);
-        }
-      }
-      @keyframes fadeInAnimation {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-    
-          
-        </style>
-
-        
-
-        <rect
-          data-testid="card-bg"
-          x="0.5"
-          y="0.5"
-          rx="4.5"
-          height="99%"
-          stroke="#e4e2e2"
-          width="299"
-          fill="#00000000"
-          stroke-opacity="0"
-        />
-
-        
-      <g
-        data-testid="card-title"
-        transform="translate(25, 35)"
-      >
-        <g transform="translate(0, 0)">
-      <text
-        x="0"
-        y="0"
-        class="header"
-        data-testid="header"
-      >Most Used Languages</text>
+    @media (prefers-reduced-motion: reduce) { .bar, .legend-item { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="language-bar"><rect x="25" y="52" width="417" height="7" rx="3.5"/></clipPath>
+  </defs>
+  <text class="header" x="25" y="35">Repository Languages</text>
+  <g clip-path="url(#language-bar)">
+    <g class="bar">
+      <path d="M25.000 52H172.920V59H25.000Z" fill="#3572A5"/>
+      <path d="M172.920 52H287.419V59H172.920Z" fill="#f1e05a"/>
+      <path d="M287.419 52H322.545V59H287.419Z" fill="#427819"/>
+      <path d="M322.545 52H346.665V59H322.545Z" fill="#ff5a03"/>
+      <path d="M346.665 52H370.002V59H346.665Z" fill="#44a51c"/>
+      <path d="M370.002 52H442.000V59H370.002Z" fill="#6e7681"/>
     </g>
-      </g>
-    
-
-        <g
-          data-testid="main-card-body"
-          transform="translate(0, 55)"
-        >
-          
-    <svg data-testid="lang-items" x="25">
-      
-  
-      <mask id="rect-mask">
-          <rect x="0" y="0" width="250" height="8" fill="white" rx="5"/>
-        </mask>
-        
-        <rect
-          mask="url(#rect-mask)"
-          data-testid="lang-progress"
-          x="0"
-          y="0"
-          width="190.05"
-          height="8"
-          fill="#f34b7d"
-        />
-      
-        <rect
-          mask="url(#rect-mask)"
-          data-testid="lang-progress"
-          x="190.05"
-          y="0"
-          width="38.68"
-          height="8"
-          fill="#DA3434"
-        />
-      
-        <rect
-          mask="url(#rect-mask)"
-          data-testid="lang-progress"
-          x="228.73000000000002"
-          y="0"
-          width="15.7"
-          height="8"
-          fill="#C1F12E"
-        />
-      
-        <rect
-          mask="url(#rect-mask)"
-          data-testid="lang-progress"
-          x="244.43"
-          y="0"
-          width="15.57"
-          height="8"
-          fill="#3572A5"
-        />
-      
-      
-    <g transform="translate(0, 25)">
-      <g transform="translate(0, 0)"><g transform="translate(0, 0)">
-    <g class="stagger" style="animation-delay: 450ms">
-      <circle cx="5" cy="6" r="5" fill="#f34b7d" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        C++ 76.02%
-      </text>
+  </g>
+  <g>
+    <g class="legend-item" style="animation-delay:150ms">
+      <circle cx="29" cy="84" r="4" fill="#3572A5"/>
+      <text x="39" y="88">Python</text>
+      <text class="value" x="221" y="88" text-anchor="end">35.47%</text>
     </g>
-  </g><g transform="translate(0, 25)">
-    <g class="stagger" style="animation-delay: 600ms">
-      <circle cx="5" cy="6" r="5" fill="#DA3434" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        CMake 15.47%
-      </text>
+    <g class="legend-item" style="animation-delay:215ms">
+      <circle cx="243" cy="84" r="4" fill="#f1e05a"/>
+      <text x="253" y="88">JavaScript</text>
+      <text class="value" x="435" y="88" text-anchor="end">27.46%</text>
     </g>
-  </g></g><g transform="translate(150, 0)"><g transform="translate(0, 0)">
-    <g class="stagger" style="animation-delay: 450ms">
-      <circle cx="5" cy="6" r="5" fill="#C1F12E" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        Batchfile 6.28%
-      </text>
+    <g class="legend-item" style="animation-delay:280ms">
+      <circle cx="29" cy="108" r="4" fill="#427819"/>
+      <text x="39" y="112">Makefile</text>
+      <text class="value" x="221" y="112" text-anchor="end">8.42%</text>
     </g>
-  </g><g transform="translate(0, 25)">
-    <g class="stagger" style="animation-delay: 600ms">
-      <circle cx="5" cy="6" r="5" fill="#3572A5" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        Python 2.23%
-      </text>
+    <g class="legend-item" style="animation-delay:345ms">
+      <circle cx="243" cy="108" r="4" fill="#ff5a03"/>
+      <text x="253" y="112">Astro</text>
+      <text class="value" x="435" y="112" text-anchor="end">5.78%</text>
     </g>
-  </g></g>
+    <g class="legend-item" style="animation-delay:410ms">
+      <circle cx="29" cy="132" r="4" fill="#44a51c"/>
+      <text x="39" y="136">QML</text>
+      <text class="value" x="221" y="136" text-anchor="end">5.60%</text>
     </g>
-  
-    </svg>
-  
-        </g>
-      </svg>
-    
+    <g class="legend-item" style="animation-delay:475ms">
+      <circle cx="243" cy="132" r="4" fill="#6e7681"/>
+      <text x="253" y="136">Other</text>
+      <text class="value" x="435" y="136" text-anchor="end">17.27%</text>
+    </g>
+  </g>
+  <text class="caption" x="25" y="163">Code bytes in owned public and private repositories · forks excluded</text>
+  <text class="caption" x="25" y="180">Snapshot 28 Nov 2026</text>
+</svg>

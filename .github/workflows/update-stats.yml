@@ -2,7 +2,7 @@ name: Update GitHub stats
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,14 +15,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Prepare temporary directory
-        run: mkdir -p .stats-tmp
 
       - name: Render activity from the public GitHub calendar
         env:
@@ -31,56 +28,18 @@ jobs:
           curl --disable --fail --silent --show-error --location --max-time 20 --retry 2 \
             --header 'Accept-Language: en-US,en;q=0.9' \
             "https://github.com/users/$PROFILE/contributions" \
-            --output .stats-tmp/contributions.html
+            --output "$RUNNER_TEMP/contributions.html"
           python3 .github/scripts/render-activity.py assets/github-activity.svg \
-            < .stats-tmp/contributions.html
+            < "$RUNNER_TEMP/contributions.html"
+          python3 .github/scripts/version_cards.py assets/github-activity.svg
 
-      - name: Generate top languages
-        id: languages_first_attempt
-        continue-on-error: true
-        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
-        with:
-          card: top-langs
-          options: "username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=00000000&title_color=58a6ff&text_color=c9d1d9"
-          path: .stats-tmp/top-languages.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: "2.1.5"
-          fail_on_error: true
-
-      - name: Wait before retrying top languages
-        if: steps.languages_first_attempt.outcome == 'failure'
-        run: sleep 30
-
-      - name: Retry top languages
-        if: steps.languages_first_attempt.outcome == 'failure'
-        continue-on-error: true
-        uses: stats-organization/github-readme-stats-action@e856fc8de9d7729b463c468911e232cfbdc3d55e # v2.0.2
-        with:
-          card: top-langs
-          options: "username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=00000000&title_color=58a6ff&text_color=c9d1d9"
-          path: .stats-tmp/top-languages.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: "2.1.5"
-          fail_on_error: true
-
-      - name: Keep the latest valid public languages card
-        run: |
-          card=.stats-tmp/top-languages.svg
-          if test -s "$card" && grep -q '<svg' "$card" && grep -q '</svg>' "$card" \
-            && ! grep -qi 'Something went wrong' "$card"; then
-            mv "$card" assets/top-languages.svg
-          fi
-
-      - name: Commit updated cards
+      - name: Commit the new activity card and its URL
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/github-activity.svg assets/top-languages.svg
-
+          git add -A -- README.md assets/github-activity.svg assets/versions
           if git diff --cached --quiet; then
-            echo "Cards are already up to date."
             exit 0
           fi
-
-          git commit -m "chore: update GitHub stats"
+          git commit -m "chore: update contribution totals"
           git push

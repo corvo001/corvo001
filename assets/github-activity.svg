@@ -7,10 +7,17 @@
     .value { font-weight: 600; font-variant-numeric: tabular-nums; }
     .share { font-size: 24px; font-weight: 700; }
     .caption { font-size: 11px; fill: #a2acb9; }
+    .track, .progress { stroke: #58a6ff; }
     .row { animation: appear 300ms ease-out both; }
     .progress { animation: draw 900ms ease-out both; }
     @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
     @keyframes draw { from { stroke-dasharray: 0 100; } }
+    @media (prefers-color-scheme: light) {
+      text { fill: #1f2328; }
+      .header { fill: #0969da; }
+      .caption { fill: #53606e; }
+      .track, .progress { stroke: #0969da; }
+    }
     @media (prefers-reduced-motion: reduce) { .row, .progress { animation: none; } }
   </style>
   <text class="header" x="25" y="35">GitHub Activity</text>
@@ -30,8 +37,8 @@
     <text x="25" y="141">Last year</text>
     <text x="247" y="141" class="value" text-anchor="end">1,294</text>
   </g>
-  <circle cx="375" cy="103" r="40" fill="none" stroke="#58a6ff" stroke-opacity=".20" stroke-width="5"/>
-  <circle class="progress" cx="375" cy="103" r="40" fill="none" stroke="#58a6ff"
+  <circle class="track" cx="375" cy="103" r="40" fill="none" stroke-opacity=".20" stroke-width="5"/>
+  <circle class="progress" cx="375" cy="103" r="40" fill="none"
     stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="56.667 100"
     transform="rotate(-90 375 103)" opacity="1"/>
   <text class="share" x="375" y="105" text-anchor="middle">17/30</text>

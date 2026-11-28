@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
+  <title id="title">Commit Activity</title>
+  <desc id="description">1,295 GitHub-indexed commits in the last 365 days. Includes accessible public and private repositories. Estimated Stats Extended grade C+. Authenticated snapshot from 2026-11-28.</desc>
+  <style>
+    text { font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }
+    .header { fill: #58a6ff; font-size: 18px; font-weight: 600; }
+    .caption { fill: #a2acb9; font-size: 11px; }
+    .value { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .grade { font-size: 24px; font-weight: 700; }
+    .ring { stroke: #58a6ff; }
+    .progress { animation: draw 900ms ease-out both; }
+    .reading { animation: appear 350ms ease-out both; }
+    @keyframes draw { from { stroke-dasharray: 0 100; } }
+    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-color-scheme: light) {
+      text { fill: #24292f; }
+      .header { fill: #0550ae; }
+      .caption { fill: #57606a; }
+      .ring { stroke: #0969da; }
+    }
+    @media (prefers-reduced-motion: reduce) { .progress, .reading { animation: none; } }
+  </style>
+  <text class="header" x="25" y="35">Commit Activity</text>
+  <g class="reading">
+    <text class="value" x="25" y="98">1,295</text>
+    <text x="25" y="125">Indexed commits · last 365 days</text>
+  </g>
+  <circle class="ring" cx="375" cy="103" r="40" fill="none" stroke-opacity=".20" stroke-width="5"/>
+  <circle class="ring progress" cx="375" cy="103" r="40" fill="none" stroke-width="5"
+    stroke-linecap="round" pathLength="100" stroke-dasharray="18.130 100"
+    transform="rotate(-90 375 103)" opacity="1"/>
+  <text class="grade" x="375" y="105" text-anchor="middle">C+</text>
+  <text class="caption" x="375" y="122" text-anchor="middle">est. rank</text>
+  <text class="caption" x="25" y="172">Snapshot 28 Nov 2026</text>
+</svg>
