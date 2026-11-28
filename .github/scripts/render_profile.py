@@ -1,12 +1,13 @@
 """Render the CORVO profile and its live aggregate statistics as one SVG."""
 
 from html import escape
+from json import dumps
 
 from profile_eye import render_eye
 from profile_metrics import COMMIT_WINDOW_DAYS, render_languages, render_stats
 
 
-def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=False):
+def render_profile(commits, periods, stars, snapshot, languages, mobile=False):
     if mobile:
         width, height = 460, 636
         eye = render_eye(198, 30, 64, 124)
@@ -30,17 +31,18 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
         identity_rule = "M49 207H851"
         stats_rules = "M455 239V379 M49 401H851 M219 54V163"
 
-    stats = render_stats(stats_x, stats_y, stats_width, commits, monthly_commits, stars, snapshot)
+    stats = render_stats(stats_x, stats_y, stats_width, commits, periods, stars, snapshot)
     legend, shares = render_languages(languages_x, languages_y, languages_width, languages)
     description = escape(
         "Daniel Cuervo, Software Developer · CORVO. "
         f"{stars:,} stars earned. {commits:,} indexed commits in the last {COMMIT_WINDOW_DAYS} days. "
-        f"{monthly_commits:,} commits in {snapshot:%B %Y}. {shares} "
+        f"{periods['month']:,} commits in {snapshot:%B %Y}. {shares} "
         f"Updated {snapshot:%d %b %Y}."
     )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="profile-title profile-description">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" aria-labelledby="profile-title profile-description">
   <title id="profile-title">Daniel Cuervo · CORVO</title>
   <desc id="profile-description">{description}</desc>
+  <metadata id="commit-periods">{dumps(periods)}</metadata>
   <defs>
     <linearGradient id="rules">
       <stop class="edge-stop" stop-opacity=".35"/>
@@ -50,6 +52,7 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     </linearGradient>
   </defs>
   <style>
+    :root {{ color-scheme: light dark; max-width: 100%; height: auto; }}
     svg {{
       --ink: #eaf2ed; --muted: #a7b7b1; --signal: #a8d5c3; --edge: #344740;
       --bar: #263a33;
@@ -75,6 +78,11 @@ def render_profile(commits, monthly_commits, stars, snapshot, languages, mobile=
     .month-arc {{ stroke: var(--signal); stroke-linecap: round; animation: arc-in 950ms 170ms ease-out both; }}
     .month-value {{ fill: var(--ink); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }}
     .month-label {{ fill: var(--muted); font-size: 12px; letter-spacing: .85px; }}
+    .commit-period {{ display: none; cursor: pointer; text-decoration: none; }}
+    #commits-month, .commit-period:target {{ display: inline; }}
+    .commit-period:target ~ #commits-month {{ display: none; }}
+    .commit-period:hover .month-value {{ fill: var(--signal); }}
+    .commit-period:focus-visible .commit-hit {{ stroke: var(--signal); }}
     .language-bar {{ transform-box: fill-box; transform-origin: left center; animation: bar-in 650ms 230ms ease-out both; }}
     .language-track {{ fill: var(--bar); }}
     .row {{ animation: appear 390ms ease-out both; }}

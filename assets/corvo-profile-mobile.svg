@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="636" viewBox="0 0 460 636" role="img" aria-labelledby="profile-title profile-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="636" viewBox="0 0 460 636" aria-labelledby="profile-title profile-description">
   <title id="profile-title">Daniel Cuervo · CORVO</title>
-  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,313 indexed commits in the last 365 days. 432 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.45%, JavaScript 27.44%, Makefile 8.42%, Astro 5.83%, QML 5.59%, Other 17.26%. Updated 28 Nov 2026.</desc>
+  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,316 indexed commits in the last 365 days. 435 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.45%, JavaScript 27.44%, Makefile 8.42%, Astro 5.83%, QML 5.59%, Other 17.26%. Updated 28 Nov 2026.</desc>
+  <metadata id="commit-periods">{"month": 435, "week": 131, "day": 29}</metadata>
   <defs>
     <linearGradient id="rules">
       <stop class="edge-stop" stop-opacity=".35"/>
@@ -10,6 +11,7 @@
     </linearGradient>
   </defs>
   <style>
+    :root { color-scheme: light dark; max-width: 100%; height: auto; }
     svg {
       --ink: #eaf2ed; --muted: #a7b7b1; --signal: #a8d5c3; --edge: #344740;
       --bar: #263a33;
@@ -35,6 +37,11 @@
     .month-arc { stroke: var(--signal); stroke-linecap: round; animation: arc-in 950ms 170ms ease-out both; }
     .month-value { fill: var(--ink); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .month-label { fill: var(--muted); font-size: 12px; letter-spacing: .85px; }
+    .commit-period { display: none; cursor: pointer; text-decoration: none; }
+    #commits-month, .commit-period:target { display: inline; }
+    .commit-period:target ~ #commits-month { display: none; }
+    .commit-period:hover .month-value { fill: var(--signal); }
+    .commit-period:focus-visible .commit-hit { stroke: var(--signal); }
     .language-bar { transform-box: fill-box; transform-origin: left center; animation: bar-in 650ms 230ms ease-out both; }
     .language-track { fill: var(--bar); }
     .row { animation: appear 390ms ease-out both; }
@@ -124,7 +131,7 @@
   </g>
   <g class="row" style="animation-delay:540ms">
     <text class="metric-label" x="0" y="80">Commits (last 365 days)</text>
-    <text class="metric-value commit-total" x="274" y="80" text-anchor="end">1,313</text>
+    <text class="metric-value commit-total" x="274" y="80" text-anchor="end">1,316</text>
   </g>
   <g class="row" style="animation-delay:620ms">
     <text class="metric-label" x="0" y="106">Repositories</text>
@@ -134,12 +141,30 @@
     <text class="metric-label" x="0" y="132">Snapshot</text>
     <text class="metric-value" x="274" y="132" text-anchor="end">28 Nov 2026</text>
   </g>
-  <circle class="month-track" cx="336" cy="91" r="39" aria-hidden="true"/>
-  <circle class="month-arc" cx="336" cy="91" r="39" pathLength="100"
-          stroke-dasharray="18 100" transform="rotate(-90 336 91)" aria-hidden="true"/>
-  <g class="row" style="animation-delay:650ms" text-anchor="middle">
-    <text class="month-value" x="336" y="93">432</text>
-    <text class="month-label" x="336" y="112">Nov</text>
+  <g transform="translate(336 69)" text-anchor="middle">
+    <circle class="month-track" r="39" aria-hidden="true"/>
+    <circle class="month-arc" r="39" pathLength="100" stroke-dasharray="18 100"
+          transform="rotate(-90)" aria-hidden="true"/>
+    <g class="row" style="animation-delay:650ms">
+    <a class="commit-period" id="commits-week" href="#commits-day"
+        aria-label="131 commits for the week. Show the day.">
+      <circle class="commit-hit" r="39" fill="transparent"/>
+      <text class="month-value" y="2">131</text>
+      <text class="month-label" y="21">Week</text>
+    </a>
+    <a class="commit-period" id="commits-day" href="#commits-month"
+        aria-label="29 commits for the day. Show the month.">
+      <circle class="commit-hit" r="39" fill="transparent"/>
+      <text class="month-value" y="2">29</text>
+      <text class="month-label" y="21">Day</text>
+    </a>
+    <a class="commit-period" id="commits-month" href="#commits-week"
+        aria-label="435 commits for the month. Show the week.">
+      <circle class="commit-hit" r="39" fill="transparent"/>
+      <text class="month-value" y="2">435</text>
+      <text class="month-label" y="21">Nov</text>
+    </a>
+    </g>
   </g>
 </g>
   <g transform="translate(41 469)">

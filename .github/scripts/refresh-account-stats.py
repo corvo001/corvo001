@@ -62,7 +62,12 @@ def count_commits(login, start, end):
 
 def run(login, output_dir):
     today = date.today()
-    start = today - timedelta(days=COMMIT_WINDOW_DAYS - 1)
+    starts = {
+        "year": today - timedelta(days=COMMIT_WINDOW_DAYS - 1),
+        "month": today.replace(day=1),
+        "week": today - timedelta(days=today.weekday()),
+        "day": today,
+    }
     pages = [
         page["data"]["viewer"]
         for page in github("graphql", "--paginate", "--slurp", "-f", f"query={ACCOUNT_QUERY}")
@@ -93,11 +98,12 @@ def run(login, output_dir):
         {"name": name, "color": language_colors[name], "bytes": size}
         for name, size in language_sizes.items()
     ]
-    commits = count_commits(login, start, today)
-    monthly_commits = count_commits(login, today.replace(day=1), today)
+    totals_by_start = {start: count_commits(login, start, today) for start in dict.fromkeys(starts.values())}
+    commits = totals_by_start[starts["year"]]
+    periods = {name: totals_by_start[starts[name]] for name in ("month", "week", "day")}
     panels = {
-        "corvo-profile.svg": render_profile(commits, monthly_commits, stars, today, languages),
-        "corvo-profile-mobile.svg": render_profile(commits, monthly_commits, stars, today, languages, mobile=True),
+        "corvo-profile.svg": render_profile(commits, periods, stars, today, languages),
+        "corvo-profile-mobile.svg": render_profile(commits, periods, stars, today, languages, mobile=True),
     }
     for svg in panels.values():
         ElementTree.fromstring(svg)
@@ -105,7 +111,8 @@ def run(login, output_dir):
     for filename, svg in panels.items():
         (output_dir / filename).write_text(svg, encoding="utf-8")
     print(f"Snapshot {today}: {commits:,} indexed commits over 365 days, "
-          f"{monthly_commits:,} this month, {stars:,} stars earned, {len(language_sizes)} languages.")
+          f"{periods['month']:,} this month, {periods['week']:,} this week, {periods['day']:,} today, "
+          f"{stars:,} stars earned, {len(language_sizes)} languages.")
 
 
 if __name__ == "__main__":

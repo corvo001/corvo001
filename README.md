@@ -2,10 +2,26 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 767px)" srcset="./assets/versions/corvo-profile-mobile-dc78f58e1ed1.svg"/>
-    <img src="./assets/versions/corvo-profile-f79d134f4fd9.svg" alt="Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,313 indexed commits in the last 365 days. 432 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.45%, JavaScript 27.44%, Makefile 8.42%, Astro 5.83%, QML 5.59%, Other 17.26%. Updated 28 Nov 2026." width="900"/>
+    <source media="(max-width: 767px)" srcset="./assets/versions/corvo-profile-mobile-2f486a1f7ac8.svg"/>
+    <img src="./assets/versions/corvo-profile-0576e8d8d78a.svg" alt="Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,316 indexed commits in the last 365 days. 435 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.45%, JavaScript 27.44%, Makefile 8.42%, Astro 5.83%, QML 5.59%, Other 17.26%. Updated 28 Nov 2026." width="900"/>
   </picture>
 </p>
+
+<details>
+  <summary><sub>Commit activity · Month, week, day</sub></summary>
+
+  <!-- commit-periods:start -->
+
+  | This month | This week | Snapshot day |
+  | ---: | ---: | ---: |
+  | 435 | 131 | 29 |
+
+  <!-- commit-periods:end -->
+
+  Counts as of the snapshot. Weeks start on Monday.
+
+  [Open the interactive card](https://raw.githubusercontent.com/corvo001/corvo001/main/assets/corvo-profile.svg) and press the circle to switch periods.
+</details>
 
 <details>
   <summary><sub>How these stats are counted</sub></summary>

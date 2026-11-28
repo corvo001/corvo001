@@ -9,9 +9,10 @@ COMMIT_WINDOW_DAYS = 365
 OTHER_COLOR = "#6e7681"
 
 
-def render_stats(x: int, y: int, width: int, commits: int, monthly_commits: int,
+def render_stats(x: int, y: int, width: int, commits: int, periods: dict[str, int],
                  stars: int, snapshot: date) -> str:
-    center = width - 42
+    center_x = width - 42
+    center_y = 69
     rows = []
     for index, (label, value, emphasis) in enumerate((
         ("Total Stars Earned", f"{stars:,}", ""),
@@ -28,15 +29,31 @@ def render_stats(x: int, y: int, width: int, commits: int, monthly_commits: int,
             '  </g>'
         )
     rows_markup = "\n".join(rows)
+    period_links = []
+    # The default link comes last so a targeted sibling can hide it.
+    for name, label, next_period in (
+        ("week", "Week", "day"),
+        ("day", "Day", "month"),
+        ("month", snapshot.strftime("%b"), "week"),
+    ):
+        total = f"{periods[name]:,}"
+        period_links.append(f'''    <a class="commit-period" id="commits-{name}" href="#commits-{next_period}"
+        aria-label="{total} commits for the {name}. Show the {next_period}.">
+      <circle class="commit-hit" r="39" fill="transparent"/>
+      <text class="month-value" y="2">{total}</text>
+      <text class="month-label" y="21">{escape(label)}</text>
+    </a>''')
+    period_markup = "\n".join(period_links)
     return f'''<g transform="translate({x} {y})">
   <text class="section-title" x="0" y="20">GITHUB STATS</text>
 {rows_markup}
-  <circle class="month-track" cx="{center}" cy="91" r="39" aria-hidden="true"/>
-  <circle class="month-arc" cx="{center}" cy="91" r="39" pathLength="100"
-          stroke-dasharray="18 100" transform="rotate(-90 {center} 91)" aria-hidden="true"/>
-  <g class="row" style="animation-delay:650ms" text-anchor="middle">
-    <text class="month-value" x="{center}" y="93">{monthly_commits:,}</text>
-    <text class="month-label" x="{center}" y="112">{snapshot:%b}</text>
+  <g transform="translate({center_x} {center_y})" text-anchor="middle">
+    <circle class="month-track" r="39" aria-hidden="true"/>
+    <circle class="month-arc" r="39" pathLength="100" stroke-dasharray="18 100"
+          transform="rotate(-90)" aria-hidden="true"/>
+    <g class="row" style="animation-delay:650ms">
+{period_markup}
+    </g>
   </g>
 </g>'''
 

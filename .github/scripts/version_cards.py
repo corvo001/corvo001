@@ -5,6 +5,7 @@ Usage: python3 .github/scripts/version_cards.py assets/corvo-profile.svg assets/
 
 import argparse
 import hashlib
+import json
 import re
 from html import escape
 from pathlib import Path
@@ -27,6 +28,26 @@ def version_cards(assets: list[Path]) -> None:
         svg = ElementTree.fromstring(data)
         if svg.tag != "{http://www.w3.org/2000/svg}svg":
             raise ValueError(f"Expected SVG data: {asset}")
+        if asset.name == "corvo-profile.svg" and "<!-- commit-periods:start -->" in updated_readme:
+            period_data = svg.findtext("{http://www.w3.org/2000/svg}metadata[@id='commit-periods']", "{}")
+            periods = json.loads(period_data)
+            names = ("month", "week", "day")
+            if not isinstance(periods, dict) or any(
+                type(periods.get(name)) is not int or periods[name] < 0 for name in names
+            ):
+                raise ValueError("Expected nonnegative month, week, and day counts in the profile SVG.")
+            counts = " | ".join(f"{periods[name]:,}" for name in names)
+            table = (
+                "\n\n  | This month | This week | Snapshot day |\n"
+                "  | ---: | ---: | ---: |\n"
+                f"  | {counts} |\n\n  "
+            )
+            updated_readme, blocks = re.subn(
+                r"(<!-- commit-periods:start -->).*?(<!-- commit-periods:end -->)",
+                lambda match: match[1] + table + match[2], updated_readme, flags=re.S,
+            )
+            if blocks != 1:
+                raise ValueError("Expected exactly one commit activity table in README.md.")
         digest = hashlib.sha256(data).hexdigest()[:12]
         published = versions / f"{asset.stem}-{digest}.svg"
 
