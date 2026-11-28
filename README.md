@@ -13,13 +13,11 @@
 ## Stats
 
 <p align="center">
-  <a href="https://github.com/corvo001#js-contribution-activity-description">
-    <img
+  <a href="https://github.com/corvo001#js-contribution-activity-description"><img
       src="./assets/github-stats.svg"
       height="165"
-      alt="Animated GitHub stats and contribution total for the last year"
-    />
-  </a>
+      alt="GitHub stats with annual contributions and weekly average"
+    /></a>
   <img
     src="./assets/top-languages.svg"
     height="165"
@@ -28,5 +26,5 @@
 </p>
 
 <p align="center">
-  <sub>Contributions include anonymized private activity. Other stats and the rank cover public activity.</sub>
+  <sub>Contribution totals and the weekly average include anonymized private activity. Other stats cover public activity.</sub>
 </p>

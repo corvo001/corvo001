@@ -8,8 +8,8 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">Daniel Cuervo&#39;s GitHub Stats, Rank: C</title>
-        <desc id="descId">Total Stars Earned: 0, Contributions (last year), including anonymized private activity: 1,291, Total PRs: 0, Total Issues: 0, Contributed to (last year): 0</desc>
+        <title id="titleId">Daniel Cuervo&#39;s GitHub Stats</title>
+        <desc id="descId">Total Stars Earned: 0, Contributions (last year), including anonymized private activity: 1,291. Weekly average: 24.8 contributions, Total PRs: 0, Total Issues: 0, Contributed to (last year): 0</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 242.83174456862753;
+        stroke-dashoffset: 0;
       }
     }
   
@@ -142,9 +142,8 @@
         <circle class="rank-circle" cx="-10" cy="8" r="40" />
         <g class="rank-text">
           
-        <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
-          C
-        </text>
+        <text x="-5" y="-5" text-anchor="middle" dominant-baseline="central" data-testid="weekly-average">24.8</text>
+        <text x="-5" y="17" text-anchor="middle" class="stat not_bold" style="font-size: 11px">per week</text>
       
         </g>
       </g>
