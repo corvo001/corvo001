@@ -1,43 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="685" viewBox="0 0 460 685" role="img" aria-labelledby="profile-title profile-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="646" viewBox="0 0 460 646" role="img" aria-labelledby="profile-title profile-description">
   <title id="profile-title">Daniel Cuervo · CORVO</title>
-  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,308 indexed commits in the last 365 days. 427 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Updated 28 Nov 2026. Designed &amp; Developed by CORVO.</desc>
+  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,308 indexed commits in the last 365 days. 427 commits in November 2026. Share of detected code bytes in owned public and private repositories, excluding forks. Python 35.47%, JavaScript 27.46%, Makefile 8.42%, Astro 5.78%, QML 5.60%, Other 17.27%. Updated 28 Nov 2026.</desc>
   <defs>
-    <linearGradient id="surface" x2="0%" y2="100%">
-      <stop class="surface-top"/><stop class="surface-base" offset="1"/>
-    </linearGradient>
-    <radialGradient id="atmosphere">
-      <stop class="signal-stop" stop-opacity=".13"/>
-      <stop class="signal-stop" offset=".62" stop-opacity=".045"/>
-      <stop class="signal-stop" offset="1" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="sweep-fill">
-      <stop class="signal-stop" stop-opacity=".14"/>
-      <stop class="signal-stop" offset=".45" stop-opacity=".05"/>
-      <stop class="signal-stop" offset="1" stop-opacity="0"/>
-    </radialGradient>
     <linearGradient id="rules">
       <stop class="edge-stop" stop-opacity=".35"/>
       <stop class="edge-stop" offset=".3"/>
       <stop class="edge-stop" offset=".7"/>
       <stop class="edge-stop" offset="1" stop-opacity=".35"/>
     </linearGradient>
-    <pattern id="texture" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path class="grid" d="M0 0H24M0 0V24" fill="none" stroke-width=".7"/>
-    </pattern>
-    <clipPath id="panel-shape"><rect x="1" y="1" width="458" height="683" rx="25"/></clipPath>
   </defs>
   <style>
     svg {
       --ink: #eaf2ed; --muted: #a7b7b1; --signal: #a8d5c3; --edge: #344740;
-      --top: #151d1d; --base: #0e1316; --grid: #26352f; --bar: #263a33;
+      --bar: #263a33;
       font: 16px 'Segoe UI', system-ui, sans-serif;
     }
-    .surface-top { stop-color: var(--top); }
-    .surface-base { stop-color: var(--base); }
-    .signal-stop { stop-color: var(--signal); }
     .edge-stop { stop-color: var(--edge); }
-    .frame { stroke: var(--edge); stroke-width: 1; }
-    .grid { stroke: var(--grid); opacity: .38; }
     .prompt, .profile-cursor { fill: var(--signal); }
     .prompt, .skills, .metric-value, .language-value, .meta, .month-label {
       font-family: ui-monospace, Consolas, 'Liberation Mono', monospace;
@@ -61,8 +39,6 @@
     .eye-line { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .eye-line > * { animation: eye-in 920ms cubic-bezier(.2,.7,.2,1) both; }
     .eye-pupil { fill: var(--signal); animation: pupil-in 380ms 620ms ease-out both; }
-    .signature { fill: var(--muted); font-size: 13px; letter-spacing: .22px; }
-    .sweep { animation: sweep 13s ease-in-out infinite; }
     .profile-cursor { animation: cursor-in 6s ease-in-out infinite; }
     @keyframes appear { from { opacity: 0; } }
     @keyframes settle { from { opacity: 0; transform: translateY(5px); } }
@@ -76,34 +52,17 @@
       30% { transform: translateX(1.4px); filter: drop-shadow(-2px 0 var(--signal)); }
       31% { transform: translateX(-1px); filter: drop-shadow(1px 0 var(--signal)); }
     }
-    @keyframes sweep {
-      0%, 12% { opacity: 0; transform: translateX(0); }
-      23% { opacity: 1; }
-      48% { opacity: .72; }
-      61%, 100% { opacity: 0; transform: translateX(870px); }
-    }
     @media (prefers-color-scheme: light) {
       svg {
         --ink: #17251e; --muted: #485d51; --signal: #1b634c; --edge: #b8c9bf;
-        --top: #f0f7f2; --base: #f9fbf9; --grid: #d9e6dd; --bar: #d7e7dd;
+        --bar: #d7e7dd;
       }
     }
     @media (prefers-reduced-motion: reduce) {
       .row, .identity, .headline, .eye-line > *, .eye-pupil, .profile-cursor, .month-arc, .language-bar { animation: none; }
-      .sweep { display: none; }
     }
   </style>
-  <g aria-hidden="true">
-    <rect class="frame" x="1" y="1" width="458" height="683" rx="25" fill="url(#surface)"/>
-    <g clip-path="url(#panel-shape)">
-      <rect x="1" y="1" width="458" height="683" fill="url(#texture)"/>
-      <ellipse cx="174.8" cy="91" rx="262.2" ry="224" fill="url(#atmosphere)"/>
-      <g class="sweep">
-        <ellipse cx="-180" cy="342.5" rx="150" ry="527.45" fill="url(#sweep-fill)" transform="rotate(23 -180 342.5)"/>
-      </g>
-    </g>
-    <path d="M41 265H419 M41 451H419 M41 630H419" fill="none" stroke="url(#rules)" stroke-width="1"/>
-  </g>
+  <path d="M41 265H419 M41 451H419 M41 630H419" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>
   <svg x="198" y="30" width="64" height="124" viewBox="101 17 98 190" aria-hidden="true">
   <g class="eye-line" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
     <path pathLength="100" d="M104 94.7 C115 79.5 132 69.5 150 69.5 C168 69.5 185 79.5 196 94.7 C185 109.2 169 119.5 150 119.5 C131 119.5 115 109.2 104 94.7 Z"/>
@@ -200,5 +159,4 @@
     <text class="language-value" x="378" y="132" text-anchor="end">17.27%</text>
   </g>
 </g>
-  <text class="signature" x="230.0" y="657" text-anchor="middle">Designed &amp; Developed by CORVO</text>
 </svg>
