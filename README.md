@@ -16,5 +16,5 @@
 </details>
 
 <p align="center">
-  <sub>Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a></sub>
+  <small>Designed &amp; Developed by <a href="https://corvo01.com/">CORVO</a></small>
 </p>
