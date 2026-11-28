@@ -23,6 +23,7 @@ query($endCursor: String) {
       totalCount
       nodes {
         isFork
+        stargazerCount
         languages(first: 100) {
           totalSize
           pageInfo { hasNextPage }
@@ -61,10 +62,10 @@ def count_commits(login, start, end):
     return result["total_count"]
 
 
-def render_account(commits, monthly_commits, snapshot):
+def render_account(commits, monthly_commits, stars, snapshot):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" role="img" aria-labelledby="title description">
   <title id="title">Daniel Cuervo's GitHub Stats</title>
-  <desc id="description">{commits:,} GitHub-indexed commits in the last {COMMIT_WINDOW_DAYS} days across accessible public and private repositories. {monthly_commits:,} commits in {snapshot:%B %Y} through {snapshot:%d %b %Y}.</desc>
+  <desc id="description">{stars:,} total stars earned across owned repositories. {commits:,} GitHub-indexed commits in the last {COMMIT_WINDOW_DAYS} days across accessible public and private repositories. {monthly_commits:,} commits in {snapshot:%B %Y} through {snapshot:%d %b %Y}.</desc>
   <style>
     text {{ font: 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c9d1d9; }}
     .header {{ fill: #58a6ff; font-size: 18px; font-weight: 600; }}
@@ -89,20 +90,25 @@ def render_account(commits, monthly_commits, snapshot):
   </style>
   <text class="header" x="25" y="35">Daniel Cuervo's GitHub Stats</text>
   <g class="reading">
-    <svg class="icon" x="25" y="55" width="16" height="16" viewBox="0 0 16 16">
+    <svg class="line-icon" x="25" y="55" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 1 10.1 5.5 15 6.1 11.4 9.5 12.3 14.5 8 12.1 3.7 14.5 4.6 9.5 1 6.1 5.9 5.5Z"/>
+    </svg>
+    <text class="stat" x="50" y="67.5">Total Stars Earned</text>
+    <text class="value" x="270" y="67.5" text-anchor="end">{stars:,}</text>
+    <svg class="icon" x="25" y="80" width="16" height="16" viewBox="0 0 16 16">
       <path d="M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z"/>
     </svg>
-    <text class="stat" x="50" y="67.5">Commits (last {COMMIT_WINDOW_DAYS} days)</text>
-    <text class="value" x="270" y="67.5" text-anchor="end">{commits:,}</text>
+    <text class="stat" x="50" y="92.5">Commits (last {COMMIT_WINDOW_DAYS} days)</text>
+    <text class="value" x="270" y="92.5" text-anchor="end">{commits:,}</text>
     <g class="line-icon" aria-hidden="true">
-      <path d="M28 82h10v12H28a2 2 0 0 1-2-2V84a2 2 0 0 1 2-2Zm-2 9h12"/>
-      <rect x="26" y="108" width="13" height="11" rx="1.5"/>
-      <path d="M29 106v4m7-4v4m-10 2h13"/>
+      <path d="M28 107h10v12H28a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm-2 9h12"/>
+      <rect x="26" y="133" width="13" height="11" rx="1.5"/>
+      <path d="M29 131v4m7-4v4m-10 2h13"/>
     </g>
-    <text class="stat" x="50" y="92.5">Repositories</text>
-    <text class="stat" x="270" y="92.5" text-anchor="end">Public + private</text>
-    <text class="stat" x="50" y="117.5">Snapshot</text>
-    <text class="stat" x="270" y="117.5" text-anchor="end">{snapshot:%d %b %Y}</text>
+    <text class="stat" x="50" y="117.5">Repositories</text>
+    <text class="stat" x="270" y="117.5" text-anchor="end">Public + private</text>
+    <text class="stat" x="50" y="142.5">Snapshot</text>
+    <text class="stat" x="270" y="142.5" text-anchor="end">{snapshot:%d %b %Y}</text>
   </g>
   <circle class="ring" cx="380.5" cy="110.5" r="40" stroke-opacity=".2"/>
   <circle class="ring ring-accent" cx="380.5" cy="110.5" r="40" pathLength="100"
@@ -129,6 +135,7 @@ def run(login, output_dir):
     repo_pages = [page["repositories"] for page in pages]
     repos = [repo for page in repo_pages for repo in page["nodes"]]
     verify_pages(repo_pages, len(repos), repo_pages[0]["totalCount"])
+    stars = sum(repo["stargazerCount"] for repo in repos)
     language_sizes = defaultdict(int)
     language_colors = {}
     for repo in repos:
@@ -151,14 +158,14 @@ def run(login, output_dir):
 
     commits = count_commits(login, start, today)
     monthly_commits = count_commits(login, today.replace(day=1), today)
-    account_svg = render_account(commits, monthly_commits, today)
+    account_svg = render_account(commits, monthly_commits, stars, today)
     ElementTree.fromstring(account_svg)
     ElementTree.fromstring(languages_svg)
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "github-account.svg").write_text(account_svg, encoding="utf-8")
     (output_dir / "top-languages.svg").write_text(languages_svg, encoding="utf-8")
     print(f"Snapshot {today}: {commits:,} indexed commits over 365 days, "
-          f"{monthly_commits:,} this month, {len(language_sizes)} languages.")
+          f"{monthly_commits:,} this month, {stars:,} stars earned, {len(language_sizes)} languages.")
 
 
 if __name__ == "__main__":
