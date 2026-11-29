@@ -10,7 +10,7 @@
 <details>
   <summary><sub>How these stats are counted</sub></summary>
 
-  - **Commits.** [GitHub’s commit search](https://docs.github.com/en/rest/search/search#search-commits) counts indexed commits attributed to this account in accessible public and private repositories. The circle shows the month’s total. The arc shows what share of the last 365 days’ commits were made that month.
+  - **Commits.** [GitHub’s commit search](https://docs.github.com/en/rest/search/search#search-commits) counts indexed commits attributed to this account in accessible public and private repositories. The circle shows the month’s total.
   - **Stars.** Total stars on repositories owned by this account.
   - **Languages.** Share of code bytes GitHub detects in owned public and private repositories, excluding forks.
 </details>
