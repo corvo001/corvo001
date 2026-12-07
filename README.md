@@ -2,8 +2,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 767px)" srcset="./assets/versions/corvo-profile-mobile-f55cf29af79f.svg"/>
-    <img src="./assets/versions/corvo-profile-06d5f12204e6.svg" alt="Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,668 indexed commits in the last 365 days. 141 commits in December 2026 (8.5% of the last 365 days). Share of detected code bytes in owned public and private repositories, excluding forks. Python 37.40%, JavaScript 30.20%, Makefile 6.68%, Astro 5.23%, QML 4.44%, Other 16.06%. Updated 06 Dec 2026." width="900"/>
+    <source media="(max-width: 767px)" srcset="./assets/versions/corvo-profile-mobile-c02e5937773d.svg"/>
+    <img src="./assets/versions/corvo-profile-b42ff8357aee.svg" alt="Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,669 indexed commits in the last 365 days. 142 commits in December 2026 (8.5% of the last 365 days). Share of detected code bytes in owned public and private repositories, excluding forks. Python 37.40%, JavaScript 30.20%, Makefile 6.68%, Astro 5.23%, QML 4.44%, Other 16.06%. Updated 07 Dec 2026." width="900"/>
   </picture>
 </p>
 
