@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="636" viewBox="0 0 460 636" aria-labelledby="profile-title profile-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="407" viewBox="0 0 900 407" aria-labelledby="profile-title profile-description">
   <title id="profile-title">Daniel Cuervo · CORVO</title>
-  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,670 indexed commits in the last 365 days. 143 commits in December 2026 (8.6% of the last 365 days). Share of detected code bytes in owned public and private repositories, excluding forks. Python 37.39%, JavaScript 30.20%, Makefile 6.68%, Astro 5.24%, QML 4.44%, Other 16.06%. Updated 10 Dec 2026.</desc>
+  <desc id="profile-description">Daniel Cuervo, Software Developer · CORVO. 0 stars earned. 1,670 indexed commits in the last 365 days. 143 commits in December 2026 (8.6% of the last 365 days). Share of detected code bytes in owned public and private repositories, excluding forks. Python 37.39%, JavaScript 30.20%, Makefile 6.68%, Astro 5.24%, QML 4.44%, Other 16.06%. Updated 11 Dec 2026.</desc>
   <defs>
     <linearGradient id="rules">
       <stop class="edge-stop" stop-opacity=".35"/>
@@ -22,7 +22,7 @@
       font-family: ui-monospace, Consolas, 'Liberation Mono', monospace;
     }
     .prompt { font-size: 15px; letter-spacing: 2.8px; font-weight: 600; }
-    .headline { fill: var(--ink); font-size: 37px; font-weight: 630; letter-spacing: -1.3px; animation: signal-glitch 13s step-end infinite; }
+    .headline { fill: var(--ink); font-size: 44px; font-weight: 630; letter-spacing: -1.3px; animation: signal-glitch 13s step-end infinite; }
     .skills { fill: var(--muted); font-size: 15px; letter-spacing: 1.15px; }
     .section-title { fill: var(--signal); font-size: 15px; font-weight: 600; letter-spacing: 1.15px; }
     .metric-label, .language-label { font-size: 15px; }
@@ -103,9 +103,9 @@
       .period-arc, .language-bar, .rule-highlight { animation: none; }
     }
   </style>
-  <path d="M41 265H419 M41 451H419 M41 630H419" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>
-  <path class="rule-highlight" d="M41 265H419" pathLength="100" stroke-dasharray="7 100" aria-hidden="true"/>
-  <svg x="198" y="30" width="64" height="124" viewBox="101 17 98 190" aria-hidden="true">
+  <path d="M49 207H851 M455 239V379 M49 401H851 M219 54V163" fill="none" stroke="url(#rules)" stroke-width="1" aria-hidden="true"/>
+  <path class="rule-highlight" d="M49 207H851" pathLength="100" stroke-dasharray="7 100" aria-hidden="true"/>
+  <svg x="112" y="34" width="75" height="146" viewBox="101 17 98 190" aria-hidden="true">
   <g class="eye-line" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
     <path pathLength="100" d="M104 94.7 C115 79.5 132 69.5 150 69.5 C168 69.5 185 79.5 196 94.7 C185 109.2 169 119.5 150 119.5 C131 119.5 115 109.2 104 94.7 Z"/>
     <circle pathLength="100" cx="150" cy="94.7" r="13.1"/>
@@ -126,31 +126,31 @@
   </g>
   <circle class="eye-pupil" cx="150" cy="94.7" r="3.4" fill="currentColor"/>
 </svg>
-  <g class="identity" text-anchor="middle">
-    <text class="prompt" x="223" y="172">&gt; CORVO</text>
-    <rect class="profile-cursor" x="274" y="161" width="7" height="12" rx="1" aria-hidden="true"/>
-    <text class="headline" x="230" y="211">Software Developer</text>
-    <text class="skills" x="230" y="239">C++ · Python · Rust</text>
+  <g class="identity">
+    <text class="prompt" x="255" y="71">&gt; CORVO</text>
+    <rect class="profile-cursor" x="349" y="60" width="7" height="12" rx="1" aria-hidden="true"/>
+    <text class="headline" x="255" y="118">Software Developer</text>
+    <text class="skills" x="255" y="152">C++ · Python · Rust</text>
   </g>
-  <g transform="translate(41 290)">
+  <g transform="translate(49 235)">
   <text class="section-title" x="0" y="20">GITHUB STATS</text>
   <g class="row" style="animation-delay:460ms">
     <text class="metric-label" x="0" y="54">Total Stars Earned</text>
-    <text class="metric-value" x="274" y="54" text-anchor="end">0</text>
+    <text class="metric-value" x="271" y="54" text-anchor="end">0</text>
   </g>
   <g class="row" style="animation-delay:540ms">
     <text class="metric-label" x="0" y="80">Commits (last 365 days)</text>
-    <text class="metric-value commit-total" x="274" y="80" text-anchor="end">1,670</text>
+    <text class="metric-value commit-total" x="271" y="80" text-anchor="end">1,670</text>
   </g>
   <g class="row" style="animation-delay:620ms">
     <text class="metric-label" x="0" y="106">Repositories</text>
-    <text class="metric-value" x="274" y="106" text-anchor="end">Public + private</text>
+    <text class="metric-value" x="271" y="106" text-anchor="end">Public + private</text>
   </g>
   <g class="row" style="animation-delay:700ms">
     <text class="metric-label" x="0" y="132">Snapshot</text>
-    <text class="metric-value" x="274" y="132" text-anchor="end">10 Dec 2026</text>
+    <text class="metric-value" x="271" y="132" text-anchor="end">11 Dec 2026</text>
   </g>
-  <g transform="translate(336 69)" text-anchor="middle">
+  <g transform="translate(333 69)" text-anchor="middle">
     <circle class="month-track" r="39" aria-hidden="true"/>
     <a class="commit-period" id="commits-week" href="#commits-day"
         aria-label="1 commits for the week (0.1% of the last 365 days). Show the day.">
@@ -180,48 +180,48 @@
     </a>
   </g>
 </g>
-  <g transform="translate(41 469)">
+  <g transform="translate(491 235)">
   <text class="section-title" x="0" y="20">ACTIVITY LANGUAGES</text>
-  <defs><clipPath id="profile-language-bar"><rect x="0" y="42" width="378" height="10" rx="5"/></clipPath></defs>
+  <defs><clipPath id="profile-language-bar"><rect x="0" y="42" width="360" height="10" rx="5"/></clipPath></defs>
   <g clip-path="url(#profile-language-bar)">
     <g class="language-bar">
-    <path d="M0.000 42H141.332V52H0.000Z" fill="#3572A5"/>
-    <path d="M141.332 42H255.498V52H141.332Z" fill="#f1e05a"/>
-    <path d="M255.498 42H280.740V52H255.498Z" fill="#427819"/>
-    <path d="M280.740 42H300.535V52H280.740Z" fill="#ff5a03"/>
-    <path d="M300.535 42H317.306V52H300.535Z" fill="#44a51c"/>
-    <path d="M317.306 42H378.000V52H317.306Z" fill="#6e7681"/>
+    <path d="M0.000 42H134.602V52H0.000Z" fill="#3572A5"/>
+    <path d="M134.602 42H243.331V52H134.602Z" fill="#f1e05a"/>
+    <path d="M243.331 42H267.372V52H243.331Z" fill="#427819"/>
+    <path d="M267.372 42H286.223V52H267.372Z" fill="#ff5a03"/>
+    <path d="M286.223 42H302.196V52H286.223Z" fill="#44a51c"/>
+    <path d="M302.196 42H360.000V52H302.196Z" fill="#6e7681"/>
     </g>
   </g>
   <g class="row" style="animation-delay:600ms">
     <circle cx="4" cy="75" r="4" fill="#3572A5"/>
     <text class="language-label" x="15" y="80">Python</text>
-    <text class="language-value" x="181" y="80" text-anchor="end">37.39%</text>
+    <text class="language-value" x="172" y="80" text-anchor="end">37.39%</text>
   </g>
   <g class="row" style="animation-delay:670ms">
-    <circle cx="201" cy="75" r="4" fill="#f1e05a"/>
-    <text class="language-label" x="212" y="80">JavaScript</text>
-    <text class="language-value" x="378" y="80" text-anchor="end">30.20%</text>
+    <circle cx="192" cy="75" r="4" fill="#f1e05a"/>
+    <text class="language-label" x="203" y="80">JavaScript</text>
+    <text class="language-value" x="360" y="80" text-anchor="end">30.20%</text>
   </g>
   <g class="row" style="animation-delay:740ms">
     <circle cx="4" cy="101" r="4" fill="#427819"/>
     <text class="language-label" x="15" y="106">Makefile</text>
-    <text class="language-value" x="181" y="106" text-anchor="end">6.68%</text>
+    <text class="language-value" x="172" y="106" text-anchor="end">6.68%</text>
   </g>
   <g class="row" style="animation-delay:810ms">
-    <circle cx="201" cy="101" r="4" fill="#ff5a03"/>
-    <text class="language-label" x="212" y="106">Astro</text>
-    <text class="language-value" x="378" y="106" text-anchor="end">5.24%</text>
+    <circle cx="192" cy="101" r="4" fill="#ff5a03"/>
+    <text class="language-label" x="203" y="106">Astro</text>
+    <text class="language-value" x="360" y="106" text-anchor="end">5.24%</text>
   </g>
   <g class="row" style="animation-delay:880ms">
     <circle cx="4" cy="127" r="4" fill="#44a51c"/>
     <text class="language-label" x="15" y="132">QML</text>
-    <text class="language-value" x="181" y="132" text-anchor="end">4.44%</text>
+    <text class="language-value" x="172" y="132" text-anchor="end">4.44%</text>
   </g>
   <g class="row" style="animation-delay:950ms">
-    <circle cx="201" cy="127" r="4" fill="#6e7681"/>
-    <text class="language-label" x="212" y="132">Other</text>
-    <text class="language-value" x="378" y="132" text-anchor="end">16.06%</text>
+    <circle cx="192" cy="127" r="4" fill="#6e7681"/>
+    <text class="language-label" x="203" y="132">Other</text>
+    <text class="language-value" x="360" y="132" text-anchor="end">16.06%</text>
   </g>
 </g>
 </svg>
